@@ -1,5 +1,5 @@
-/* Japanese landing page: readable copy and controls at narrow viewport widths.
-   Keep the shared desktop appearance and English-specific enhancements intact. */
+/* Japanese Windows landing page. */
+html[lang="ja"] { scroll-padding-top: 0; }
 html[lang="ja"] .header-inner { gap: 20px; }
 html[lang="ja"] .brand { flex-shrink: 0; }
 html[lang="ja"] :is(.product-frame > picture, .excel-images a > picture) { display: block; width: 100%; }
@@ -125,4 +125,129 @@ html[lang="ja"] :is(main, section)[id] { scroll-margin-top: 20px; }
 @media (forced-colors: active) {
   html[lang="ja"] .language-switch [aria-current] { border: 1px solid Highlight; }
   html[lang="ja"] .menu-toggle[aria-expanded="true"] { border-color: Highlight; }
+}
+
+/* Pair the actual app screen with the two ways to install the Windows app. */
+.refined-hero {
+  padding-block: clamp(32px, 5vw, 72px) clamp(26px, 3vw, 44px);
+  background: radial-gradient(ellipse at 89% 26%, #cbe8e6 0%, transparent 51%),
+              linear-gradient(121deg, #fbfdfa 12%, #f0f8f6 62%, #e9f4f4);
+}
+.hero-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-bottom: clamp(14px, 2vw, 24px); }
+.refined .hero-kicker .product-label { margin: 0; color: #345862; font-weight: 700; font-size: 13px; }
+.refined .hero-kicker .release-pill { margin: 0; min-height: 36px; font-size: 12px; }
+.refined .hero-copy h1 { font-size: clamp(40px, 4.8vw, 68px); line-height: 1.18; color: #123d46; }
+.refined .hero-copy h1 span { color: #087779; }
+.refined .hero-copy .hero-lead { margin: 20px 0 2px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.85; color: #405f68; }
+.example-shortcut {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  color: #076779; font-weight: 700; font-size: 14px; text-underline-offset: 4px;
+}
+.example-shortcut .icon { width: 16px; height: 16px; }
+.refined .hero-copy .hero-assurance { margin: 13px 0 11px; font-size: 13px; color: #365b61; }
+.refined .hero-copy .hero-actions .btn { min-height: 50px; padding-inline: 16px; font-size: 14px; }
+.refined .hero-copy .hero-meta, .refined .hero-copy .hero-version { font-size: 12px; }
+.refined .hero-copy .hero-version { line-height: 1.7; }
+.refined .product-showcase {
+  width: 100%; margin-inline: auto; padding: clamp(14px, 1.6vw, 23px); border: 1px solid #123d49;
+  border-radius: clamp(16px, 1.8vw, 24px);
+  background: linear-gradient(138deg, #20585e, #103844 78%);
+  box-shadow: 0 28px 52px -34px #0c414e99;
+}
+.refined .showcase-topline {
+  justify-content: flex-start; gap: 9px; margin-bottom: 13px;
+  color: #edf9f5; font-size: 13px; font-weight: 600;
+}
+.showcase-topline .icon { width: 17px; height: 17px; color: #9fdddd; }
+.refined .product-frame { border: 1px solid #71979a; border-radius: 8px; box-shadow: none; }
+.refined .showcase-bottom { flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; }
+.refined .product-showcase .demo-trigger {
+  min-height: 44px; margin: 0; padding-inline: 12px; color: #164c5c; font-size: 13px;
+  text-decoration: none; border-radius: 8px;
+}
+.refined .product-showcase .demo-trigger span { font-size: 11px; }
+.refined .product-showcase .showcase-note {
+  margin: 0; width: auto; gap: 7px; color: #d5e9e9; font-size: 11px; line-height: 1.7;
+}
+.refined .product-showcase .showcase-note .icon { width: 22px; height: 22px; color: #9ed8d6; }
+.refined .product-showcase .showcase-note strong { display: block; color: #fff; font-size: 12px; }
+.refined .product-showcase :focus-visible { outline-color: #a6f2ea; }
+.refined-hero .pcnote { max-width: none; margin-top: 22px; font-size: 14px; }
+.refined-hero .pcnote:not([hidden]) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.refined-hero .pcnote button { margin: 0; }
+
+/* Give supporting descriptions a comfortable reading size on wide displays too. */
+.refined .section-head h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.34; }
+.refined .section-head .section-desc { color: #41636c; font-size: 15px; }
+.refined .feature-card h3 { font-size: clamp(19px, 1.6vw, 23px); }
+.refined .feature-card > p, .refined .feature-card ul { font-size: 14px; }
+.refined .feature-card.featured-purpose {
+  border-color: #89bdb9; background: linear-gradient(142deg, #f1faf5, #e3f2ee);
+}
+.refined .featured-purpose .feature-icon { color: #fff; background: #146b63; border-color: #146b63; }
+.refined .featured-purpose .feature-icon .icon { color: inherit; }
+.refined .featured-purpose .card-link { align-items: center; min-height: 44px; margin-top: 5px; font-size: 14px; color: #075c5a; }
+.refined .card-link .icon { margin: 0; }
+.refined .more-capabilities { font-size: 13px; color: #40646c; }
+
+/* Keep the zoom action visible without obscuring sample document data. */
+.refined .excel-showcase { background: #eaf5f2; }
+.refined .excel-evidence { border-radius: 16px; padding: clamp(14px, 2vw, 26px); }
+#excel-demo .excel-images figcaption { color: #234d56; font-size: 14px; }
+#excel-demo .excel-images figure > a[data-inspect-image][href] {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch;
+  min-height: 0; aspect-ratio: auto; background: #f7faf9; cursor: zoom-in;
+}
+#excel-demo .excel-images a[data-inspect-image] picture {
+  position: relative; width: 100%; display: block; aspect-ratio: 1.25; align-self: center;
+}
+#excel-demo .excel-images a[data-inspect-image] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.inspect-action {
+  display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: 38px;
+  padding: 6px 12px; background: #edf5f4; border-top: 1px solid #d1e3e0;
+  color: #14545c; font-size: 12px; font-weight: 700;
+}
+.inspect-action .icon { width: 15px; height: 15px; }
+#excel-demo [data-inspect-image] { text-decoration: none; }
+@media (min-width: 761px) {
+  #excel-demo .excel-images { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr); gap: 10px; }
+  #excel-demo .excel-steps { gap: 14px; flex-wrap: wrap; font-size: 13px; }
+}
+@media (max-width: 800px) {
+  html[lang="ja"] .refined .hero-copy { max-width: 660px; margin-inline: auto; width: 100%; text-align: left; }
+  html[lang="ja"] .refined .hero-copy :is(.hero-actions, .hero-assurance, .hero-meta) { justify-content: flex-start; }
+  .refined .hero-split { gap: 22px; }
+  .refined .hero-kicker .release-pill { min-height: 44px; }
+  .refined .showcase-bottom { justify-content: space-between; }
+}
+@media (max-width: 760px) {
+  #excel-demo .excel-images { grid-template-columns: minmax(0, 1fr); }
+  #excel-demo .excel-images a[data-inspect-image] picture { aspect-ratio: 1040 / 950; }
+  #excel-demo:not(.excel-workflow-ready) .excel-arrow { display: none; }
+}
+@media (max-width: 600px) {
+  .refined .hero-copy h1 { font-size: clamp(36px, 9.7vw, 52px); }
+  .refined .hero-copy .hero-lead { margin-top: 16px; }
+  .refined .hero-copy .hero-assurance { font-size: 12px; gap: 8px 12px; }
+  .refined .product-showcase .showcase-note { font-size: 11px; }
+  .refined .feature-top { float: right; margin-left: 12px; }
+  html[lang="ja"] .refined .feature-card h3 { margin-top: 0; }
+  .refined .feature-card ul { clear: both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .refined .product-showcase { animation: ja-preview-arrive 440ms ease-out; }
+  #excel-demo.excel-workflow-ready figure:not([hidden]) picture { animation: ja-step-enter 190ms ease-out; }
+  .example-shortcut .icon, .inspect-action .icon { transition: transform 160ms ease-out; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .example-shortcut:hover .icon { transform: translateX(3px); }
+  [data-inspect-image]:hover .inspect-action .icon { transform: scale(1.12); }
+}
+@keyframes ja-preview-arrive {
+  from { opacity: .86; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ja-step-enter {
+  from { opacity: .8; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
 }

@@ -36,97 +36,160 @@
   wide.addEventListener('change', event => { if (event.matches) setOpen(false); });
 })();
 
-// Keep the original image link working when dialogs or JavaScript are unavailable.
+// The three original-image links remain available without the enhanced gallery.
 (() => {
-  const opener = document.querySelector('.preview-open');
+  const gallery = document.querySelector('.gallery');
+  if (!gallery) return;
+  const tablist = gallery.querySelector('.gallery-tabs');
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const openers = panels.map(panel => panel.querySelector('.preview-open'));
+  const galleryTitle = document.getElementById('gallery-title');
+  const defaultPlatform = galleryTitle.textContent;
+  let selected = 0;
+
+  const select = index => {
+    selected = (index + tabs.length) % tabs.length;
+    galleryTitle.textContent = panels[selected].dataset.platform || defaultPlatform;
+    tabs.forEach((tab, i) => {
+      const active = selected === i;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+  };
+  tabs.forEach((tab, index) => {
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', event => {
+      let next;
+      switch (event.key) {
+        case 'ArrowLeft': next = index - 1; break;
+        case 'ArrowRight': next = index + 1; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(next);
+      tabs[selected].focus();
+    });
+  });
+  select(0);
+  tablist.hidden = false;
+  gallery.classList.add('is-ready');
+
   const dialog = document.getElementById('screen-detail');
-  if (!opener || !dialog || typeof dialog.showModal !== 'function') return;
+  if (typeof dialog?.showModal !== 'function') return;
   const stage = dialog.querySelector('.screen-stage');
-  const zoom = dialog.querySelector('.screen-zoom');
   const original = stage.querySelector('img');
-  const close = dialog.querySelector('.screen-close');
+  const originalLink = dialog.querySelector('.screen-original');
+  const zoom = dialog.querySelector('.screen-zoom');
   const hint = dialog.querySelector('.screen-hint');
+  const title = document.getElementById('screen-title');
+  const count = dialog.querySelector('.screen-count');
+  const screenPlatform = dialog.querySelector('.screen-platform');
   const route = '#screen-detail';
-  let returnFocus = opener;
-  let awaitingBack = false;
   let pushedEntry = false;
+  let awaitingBack = false;
   let returnToPreview = false;
 
   const setZoom = expanded => {
     stage.classList.toggle('is-zoomed', expanded);
     zoom.setAttribute('aria-pressed', String(expanded));
     zoom.textContent = expanded ? '全体を表示' : '細部を拡大';
-    hint.textContent = expanded ? '拡大中：画像の上を左右・上下にスクロールできます' : '全体を表示しています';
-    stage.scrollTop = 0;
-    stage.scrollLeft = 0;
+    hint.textContent = title.textContent + (expanded ? 'を拡大中。スクロールして確認できます。' : 'の全体を表示しています。');
+    stage.scrollTop = stage.scrollLeft = 0;
   };
-  const show = (focusTarget = document.activeElement) => {
-    if (dialog.open || awaitingBack) return;
-    returnFocus = focusTarget;
-    if (!original.getAttribute('src')) original.src = original.dataset.src;
+  const loadScreen = index => {
+    select(index);
+    const opener = openers[selected];
+    const thumbnail = opener.querySelector('img');
+    original.src = opener.href;
+    original.alt = thumbnail.alt;
+    stage.style.setProperty('--image-width', thumbnail.getAttribute('width') + 'px');
+    originalLink.href = opener.href;
+    title.textContent = tabs[selected].textContent.trim();
+    screenPlatform.textContent = galleryTitle.textContent;
+    count.textContent = (selected + 1) + ' / ' + tabs.length;
     setZoom(false);
+  };
+  const show = index => {
+    if (dialog.open || awaitingBack) return;
+    loadScreen(index);
     dialog.showModal();
     document.documentElement.classList.add('preview-is-open');
   };
-  const hide = () => {
-    if (dialog.open) dialog.close();
+  const changeScreen = delta => {
+    loadScreen(selected + delta);
+    if (location.hash !== route) return;
+    try { history.replaceState({ ...history.state, macGalleryIndex: selected }, '', route); } catch { /* Image controls also work without history access. */ }
   };
-  const requestClose = () => {
+  const closePreview = () => {
     if (awaitingBack) return;
     if (pushedEntry && history.state?.pdfMarinScreen === true && location.hash === route) {
       awaitingBack = true;
       history.back();
-    } else {
-      // A shared/reloaded preview URL has no local entry to go Back to.
-      if (location.hash === route) {
-        const state = { ...history.state };
-        delete state.pdfMarinScreen;
-        try { history.replaceState(state, '', '#preview'); } catch { /* Closing still works without history access. */ }
-        returnToPreview = true;
-      }
-      hide();
+      return;
     }
+    if (location.hash === route) {
+      const state = { ...history.state };
+      delete state.pdfMarinScreen;
+      delete state.macGalleryIndex;
+      try { history.replaceState(state, '', '#preview'); } catch { /* Still close the overlay. */ }
+      returnToPreview = true;
+    }
+    dialog.close();
   };
-
-  opener.setAttribute('aria-label', 'Windows版の参考画面をページ内で拡大して見る');
-  opener.setAttribute('aria-haspopup', 'dialog');
-  opener.setAttribute('aria-controls', dialog.id);
-  opener.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (dialog.open || awaitingBack) return;
-    show();
-    // The browser Back gesture closes the preview and returns to the same page position.
-    try {
-      history.pushState({ ...history.state, pdfMarinScreen: true }, '', route);
-      pushedEntry = true;
-    } catch { pushedEntry = false; }
+  openers.forEach((opener, index) => {
+    const platform = panels[index].dataset.platform || defaultPlatform;
+    opener.setAttribute('aria-label', platform + '「' + tabs[index].textContent.trim() + '」を拡大');
+    opener.setAttribute('aria-haspopup', 'dialog');
+    opener.setAttribute('aria-controls', dialog.id);
+    opener.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (dialog.open || awaitingBack) return;
+      show(index);
+      try {
+        history.pushState({ ...history.state, pdfMarinScreen: true, macGalleryIndex: index }, '', route);
+        pushedEntry = true;
+      } catch { pushedEntry = false; }
+    });
   });
+  dialog.querySelector('.screen-prev').addEventListener('click', () => changeScreen(-1));
+  dialog.querySelector('.screen-next').addEventListener('click', () => changeScreen(1));
   zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
-  close.addEventListener('click', requestClose);
+  dialog.querySelector('.screen-close').addEventListener('click', closePreview);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    requestClose();
+    closePreview();
   });
-  dialog.addEventListener('click', event => { if (event.target === dialog) requestClose(); });
+  dialog.addEventListener('click', event => { if (event.target === dialog) closePreview(); });
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || stage.classList.contains('is-zoomed')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    changeScreen(event.key === 'ArrowLeft' ? -1 : 1);
+  });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('preview-is-open');
-    setZoom(false);
-    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    openers[selected].focus({ preventScroll: true });
     if (returnToPreview) {
-      document.getElementById('preview').scrollIntoView({ block: 'start' });
+      gallery.scrollIntoView({ block: 'start' });
       returnToPreview = false;
     }
   });
-  if (location.hash === route) show(opener);
+  const routeIndex = () => {
+    const index = history.state?.macGalleryIndex;
+    return Number.isInteger(index) && index >= 0 && index < tabs.length ? index : 0;
+  };
+  if (location.hash === route) show(routeIndex());
   window.addEventListener('popstate', () => {
     awaitingBack = false;
-    if (history.state?.pdfMarinScreen === true && location.hash === route) {
-      pushedEntry = true;
-      show();
-    } else {
-      pushedEntry = false;
-      hide();
-    }
+    pushedEntry = history.state?.pdfMarinScreen === true && location.hash === route;
+    if (location.hash === route) show(routeIndex());
+    else if (dialog.open) dialog.close();
   });
 })();

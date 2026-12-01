@@ -4,13 +4,17 @@
     display: block;
   }
   #excel-demo.excel-workflow-ready .excel-steps {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    gap: 6px;
+    gap: 0;
     margin: 18px 0 0;
-    padding: 0;
+    padding: 4px;
     list-style: none;
+    border: 1px solid #bad3d8;
+    border-radius: 14px;
+    background: #edf5f5;
   }
   #excel-demo.excel-workflow-ready .excel-steps > li {
     display: flex;
@@ -26,13 +30,13 @@
     justify-content: center;
     gap: 6px;
     min-width: 0;
-    min-height: 84px;
+    min-height: 75px;
     width: 100%;
     margin: 0;
     padding: 10px 5px;
-    border: 1px solid #c5dde3;
+    border: 1px solid transparent;
     border-radius: 10px;
-    background: #fff;
+    background: transparent;
     color: #375f6e;
     font: 600 12px/1.5 Inter, "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
     text-align: center;
@@ -53,10 +57,10 @@
     font-size: 12px;
   }
   #excel-demo .excel-workflow-tab[aria-selected="true"] {
-    border-color: #147b94;
-    background: #e9f6f8;
+    border-color: #a4c8cb;
+    background: white;
     color: #125c71;
-    box-shadow: inset 0 -3px #147b94;
+    box-shadow: 0 2px 6px #12566315;
   }
   #excel-demo .excel-workflow-tab[aria-selected="true"] > b {
     background: #147b94;
@@ -71,6 +75,20 @@
     color: #4d6e79;
     font-size: 12px;
     line-height: 1.8;
+  }
+  @supports selector(:has(*)) {
+    #excel-demo.excel-workflow-ready .excel-steps::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      height: 3px;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent 29%, #127d84 29% 71%, transparent 71%);
+    }
+    #excel-demo .excel-steps:has(li:nth-child(2) [aria-selected="true"])::after { transform: translateX(100%); }
+    #excel-demo .excel-steps:has(li:nth-child(3) [aria-selected="true"])::after { transform: translateX(200%); }
   }
   #excel-demo.excel-workflow-ready .excel-evidence {
     min-width: 0;
@@ -142,6 +160,7 @@
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  #excel-demo.excel-workflow-ready .excel-steps::after { transition: transform 195ms cubic-bezier(.2,.85,.3,1); }
   #excel-demo .excel-workflow-tab {
     transition: background-color 120ms, border-color 120ms;
   }

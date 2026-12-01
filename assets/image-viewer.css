@@ -1,0 +1,96 @@
+.iv-open { overflow: hidden; }
+dialog.image-viewer {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(1100px, calc(100% - 36px));
+  height: min(850px, calc(100vh - 56px));
+  height: min(850px, calc(100dvh - 56px));
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 1px solid #65858c;
+  border-radius: 18px;
+  background: #f9fcfd;
+  color: #143744;
+  box-shadow: 0 24px 82px #00192166;
+}
+.image-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.image-viewer::backdrop { background: rgb(8 29 37 / 76%); }
+.image-viewer [hidden] { display: none !important; }
+.image-viewer .iv-head, .image-viewer .iv-tools {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 16px;
+  background: #f9fcfd;
+  color: #143744;
+}
+.image-viewer .iv-head { justify-content: space-between; border-bottom: 1px solid #b7cbd0; }
+.iv-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.iv-heading h2 { margin: 0; font-size: clamp(.94rem, 2vw, 1.12rem); line-height: 1.35; letter-spacing: normal; }
+.iv-count:not(:empty) { flex: none; padding-right: 12px; border-right: 1px solid #b6c9ce; color: #38626a; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.iv-count:empty { display: none; }
+.image-viewer button, .image-viewer .iv-original {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid #b2c8ce;
+  border-radius: 9px;
+  background: white;
+  color: #164e60;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+}
+.image-viewer .iv-close, .image-viewer .iv-pages button { width: 44px; padding: 0; font: 400 1.65rem/1 system-ui, sans-serif; }
+.image-viewer button:disabled { opacity: .5; cursor: default; }
+.image-viewer :is(a, button, .iv-stage):focus-visible { outline: 3px solid #0c778c; outline-offset: 2px; }
+.image-viewer .iv-stage:focus-visible { outline-offset: -4px; }
+.iv-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #e6eff1;
+}
+.iv-surface { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 100%; }
+.iv-surface img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; object-fit: contain; border-radius: 0; cursor: zoom-in; }
+.iv-stage.is-zoomed .iv-surface { grid-template-rows: auto; width: max(100%, var(--iv-zoom-width)); height: auto; min-height: 100%; }
+.iv-stage.is-zoomed img { width: var(--iv-zoom-width); max-width: none; max-height: none; cursor: zoom-out; }
+.image-viewer .iv-tools { flex-wrap: wrap; border-top: 1px solid #b7cbd0; }
+.iv-pages { display: flex; gap: 5px; }
+.image-viewer .iv-zoom { background: #145e71; border-color: #145e71; color: white; }
+.image-viewer .iv-original { margin-left: auto; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+@media (hover: hover) {
+  .image-viewer button:enabled:hover, .image-viewer .iv-original:hover { background: #e2f1f3; color: #154655; }
+}
+@media (max-width: 600px), (max-height: 440px) {
+  dialog.image-viewer { width: 100%; height: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .image-viewer .iv-head, .image-viewer .iv-tools {
+    gap: 6px;
+    padding: 7px max(8px, env(safe-area-inset-right)) 7px max(8px, env(safe-area-inset-left));
+  }
+  .image-viewer .iv-head { padding-top: max(7px, env(safe-area-inset-top)); }
+  .image-viewer .iv-tools { padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+  .image-viewer .iv-original, .image-viewer .iv-zoom { padding-inline: 7px; font-size: .86rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image-viewer[open] { animation: iv-enter 180ms cubic-bezier(.2,.75,.25,1); }
+  .image-viewer[open]::backdrop { animation: iv-dim 160ms ease-out; }
+  @keyframes iv-enter { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes iv-dim { from { opacity: 0; } to { opacity: 1; } }
+}

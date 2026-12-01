@@ -129,3 +129,178 @@ html[lang="en"] :is(main, section)[id] { scroll-margin-top: 20px; }
   html[lang="en"] .language-switch [aria-current] { border: 1px solid Highlight; }
   html[lang="en"] .menu-toggle[aria-expanded="true"] { border-color: Highlight; }
 }
+
+/* Keep the installer in reach and its language information one link away. */
+html[lang="en"] .hero-copy .hero-lead {
+  max-width: 43ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+html[lang="en"] .app-language-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 5px 0 0;
+  color: #315b68;
+  font-size: 13px;
+}
+html[lang="en"] .app-language-link .icon { width: 16px; height: 16px; flex-shrink: 0; }
+html[lang="en"] .app-language-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #7299a1;
+}
+html[lang="en"] .refined-hero {
+  padding-block: clamp(32px, 5vw, 72px) clamp(26px, 3vw, 44px);
+  background: radial-gradient(ellipse at 89% 26%, #cbe8e6, transparent 51%),
+    linear-gradient(121deg, #fbfdfa 12%, #f0f8f6 62%, #e9f4f4);
+}
+html[lang="en"] .refined .hero-copy h1 { color: #123d46; }
+html[lang="en"] .refined .hero-copy h1 span { color: #087779; }
+html[lang="en"] .refined .product-showcase {
+  padding: clamp(14px, 1.6vw, 23px);
+  border: 1px solid #123d49;
+  border-radius: clamp(16px, 1.8vw, 24px);
+  background: linear-gradient(138deg, #20585e, #103844 78%);
+  box-shadow: 0 28px 52px -34px #0c414e99;
+}
+html[lang="en"] .refined .showcase-topline > span:only-child {
+  display: inline-flex;
+  align-items: center;
+  color: #edf9f5;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+html[lang="en"] .showcase-topline i { background: #9cdbd4; }
+html[lang="en"] .product-showcase .product-frame { border: 1px solid #71979a; border-radius: 8px; box-shadow: none; }
+html[lang="en"] .refined .showcase-bottom {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 8px;
+  color: #d5e9e9;
+  font-size: 12px;
+}
+html[lang="en"] .refined .product-showcase .showcase-note {
+  width: auto;
+  margin: 7px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid #4a727a;
+  color: #d5e9e9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+html[lang="en"] .showcase-note strong { color: #f2faf6; }
+html[lang="en"] .showcase-note > .icon { color: #a9e5de; }
+html[lang="en"] .refined .showcase-bottom > span { width: auto; }
+html[lang="en"] .example-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #cef4ea;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #8fc7c2;
+}
+html[lang="en"] .example-jump:focus-visible { outline-color: #a9e5de; }
+html[lang="en"] .example-jump .icon { width: 16px; height: 16px; }
+html[lang="en"] .product-frame > a { display: block; }
+html[lang="en"] [data-inspect-image] { position: relative; cursor: zoom-in; }
+html[lang="en"] .sample-expand {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid #a9c6ce;
+  border-radius: 8px;
+  background: #fff;
+  color: #164d61;
+  box-shadow: 0 2px 6px rgb(20 60 77 / .12);
+  font-size: 12px;
+  font-weight: 650;
+  pointer-events: none;
+}
+html[lang="en"] .sample-expand-labeled { padding: 0 11px; }
+html[lang="en"] .sample-expand .icon { width: 16px; height: 16px; }
+html[lang="en"] .product-frame:focus-within {
+  outline: 3px solid #a9e5de;
+  outline-offset: 3px;
+}
+html[lang="en"] .language-details .language-detail-grid { gap: 20px; }
+html[lang="en"] .language-detail-grid > div {
+  padding: 16px 0 0;
+  border-top: 2px solid #c3dedf;
+}
+html[lang="en"] .language-detail-grid h3 { margin: 0 0 8px; font-size: 18px; }
+html[lang="en"] .language-detail-grid p { margin: 0 0 8px; font-size: 14px; line-height: 1.75; }
+html[lang="en"] #app-language:target { border-top-color: #167e90; }
+
+@media (min-width: 761px) {
+  html[lang="en"] #excel-demo .excel-images {
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr);
+    gap: clamp(4px, .8vw, 12px);
+  }
+  html[lang="en"] #excel-demo .excel-images figcaption {
+    min-height: 2.8em;
+    margin-bottom: 8px;
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.4;
+  }
+  html[lang="en"] #excel-demo .excel-images figure > a {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    background: #f1f7f8;
+  }
+  html[lang="en"] #excel-demo .excel-images img { height: 100%; object-fit: contain; }
+}
+@media (min-width: 901px) {
+  html[lang="en"] .language-details .language-detail-grid {
+    grid-template-columns: .8fr 1fr 1fr;
+    gap: clamp(24px, 3vw, 44px);
+  }
+}
+@media (max-width: 800px) {
+  html[lang="en"] .refined .hero-copy { width: 100%; max-width: 660px; margin-inline: auto; text-align: start; }
+  html[lang="en"] .refined .hero-copy :is(.hero-actions, .hero-assurance, .hero-meta) { justify-content: flex-start; }
+  html[lang="en"] .refined .hero-copy .pcnote { margin-inline: 0; }
+  html[lang="en"] .refined .hero-split { gap: 22px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html[lang="en"] [data-inspect-image]:hover .sample-expand,
+  html[lang="en"] [data-inspect-image]:focus-visible .sample-expand { background: #e7f5f4; border-color: #408690; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[lang="en"] .example-jump .icon,
+  html[lang="en"] .sample-expand { transition: transform 180ms ease-out; }
+  html[lang="en"] .example-jump:hover .icon { transform: translateX(3px); }
+  html[lang="en"] [data-inspect-image]:hover .sample-expand { transform: translateY(-2px); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[lang="en"] .product-showcase { animation: en-preview-arrive 400ms cubic-bezier(.2,.8,.25,1); }
+  html[lang="en"] #excel-demo.excel-workflow-ready figure:not([hidden]) img {
+    animation: en-preview-arrive 160ms ease-out;
+  }
+}
+@keyframes en-preview-arrive {
+  from { opacity: .9; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@media print {
+  html[lang="en"] .refined .product-showcase { background: #fff; box-shadow: none; }
+  html[lang="en"] .product-showcase :is(span, strong) { color: #173b4a !important; }
+  html[lang="en"] .product-showcase .example-jump,
+  html[lang="en"] .sample-expand { display: none; }
+}
