@@ -14,8 +14,8 @@
 
   const japanese = /^ja(?:-|$)/i.test(document.documentElement.lang);
   const copy = japanese ? {
-    label: 'PDFからExcelへの変換手順',
-    hint: '手順を選ぶと画像が切り替わります。画像を選ぶと大きく表示できます。',
+    label: 'PDFの表をExcelに書き出す手順',
+    hint: '見たい手順を選んでください。画像は拡大できます。',
   } : {
     label: 'PDF to Excel workflow',
     hint: 'Choose a step to compare. Select the image to enlarge.',

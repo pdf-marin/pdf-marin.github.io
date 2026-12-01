@@ -98,8 +98,8 @@
   const setZoom = expanded => {
     stage.classList.toggle('is-zoomed', expanded);
     zoom.setAttribute('aria-pressed', String(expanded));
-    zoom.textContent = expanded ? '全体を表示' : '細部を拡大';
-    hint.textContent = title.textContent + (expanded ? 'を拡大中。スクロールして確認できます。' : 'の全体を表示しています。');
+    zoom.textContent = expanded ? '全体を表示' : '画像を拡大';
+    hint.textContent = '「' + title.textContent + '」' + (expanded ? 'を拡大しています。スクロールして細部を確認できます。' : 'の画像全体を表示しています。');
     stage.scrollTop = stage.scrollLeft = 0;
   };
   const loadScreen = index => {

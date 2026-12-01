@@ -92,7 +92,7 @@
       video.hidden = false;
       video.poster = 'assets/shots/basics-poster.jpg';
       video.src = demoLink.href;
-      $('#dialog-title').textContent = 'PDF MARIN — 輪メニューから始まる操作デモ（音声なし）';
+      $('#dialog-title').textContent = 'PDF MARINの操作デモ（35秒・音声なし）';
       showMedia(button);
       video.play().catch(() => { /* Native controls remain available. */ });
     });
@@ -203,10 +203,10 @@
         const name = document.createElement('span');
         name.textContent = file.name + '（' + formatSize(file.size) + '）';
         const remove = document.createElement('button');
-        remove.type = 'button'; remove.textContent = '削除';
-        remove.setAttribute('aria-label', file.name + ' を添付から削除');
+        remove.type = 'button'; remove.textContent = '外す';
+        remove.setAttribute('aria-label', '「' + file.name + '」を添付から外す');
         remove.addEventListener('click', () => {
-          selected.splice(index, 1); announce('添付ファイルを削除しました。'); sync();
+          selected.splice(index, 1); announce('添付から外しました。'); sync();
           const remaining = list.querySelectorAll('button');
           (remaining[Math.min(index, remaining.length - 1)] || input).focus();
         });
@@ -221,8 +221,8 @@
         selected.push(file);
       });
       const messages = [];
-      if (excess) messages.push('添付は8件までです。' + excess + '件は追加されませんでした。');
-      if (duplicate) messages.push('同じファイル' + duplicate + '件の重複を除きました。');
+      if (excess) messages.push('添付できるファイルは8件までです。上限を超えた' + excess + '件は追加できませんでした。');
+      if (duplicate) messages.push('選択済みのファイル' + duplicate + '件は追加しませんでした。');
       announce(messages.join(' ')); sync();
     }
     input.addEventListener('change', () => add(input.files));
@@ -231,7 +231,7 @@
     dropzone.addEventListener('drop', event => { if (event.dataTransfer?.files.length) add(event.dataTransfer.files); });
     form.addEventListener('reset', () => { selected = []; setTimeout(() => { sync(); counter.textContent = '0 / 4,000'; announce(''); }, 0); });
   } else {
-    input.addEventListener('change', () => input.setCustomValidity(input.files.length > maximum ? '添付ファイルは8件まで選択してください。' : ''));
+    input.addEventListener('change', () => input.setCustomValidity(input.files.length > maximum ? '添付するファイルを8件以内にしてください。' : ''));
   }
 })();
 
