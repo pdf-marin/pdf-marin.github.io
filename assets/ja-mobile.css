@@ -165,7 +165,21 @@ html[lang="ja"] :is(main, section)[id] { scroll-margin-top: 20px; }
   min-height: 44px; margin: 0; padding-inline: 12px; color: #164c5c; font-size: 13px;
   text-decoration: none; border-radius: 8px;
 }
-.refined .product-showcase .demo-trigger span { font-size: 11px; }
+.refined .product-showcase .demo-trigger small, #dialog-title small {
+  white-space: nowrap; color: #41626a; font-size: 11.5px; font-weight: 500;
+}
+#media-dialog {
+  width: min(1000px, 92vw, max(290px, calc((100dvh - 98px) * 16 / 9)));
+}
+#media-dialog .dialog-bar { margin: 0; padding: 10px 14px; gap: 10px; }
+#media-dialog #dialog-title { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; font-weight: 650; }
+#media-dialog .dialog-close { flex-shrink: 0; width: 44px; height: 44px; }
+#media-dialog video { max-height: calc(100dvh - 106px); object-fit: contain; }
+#media-dialog #video-error { flex-wrap: wrap; padding-block: 20px; font-size: 14px; }
+#media-dialog #video-error a { color: #00675d; text-decoration: underline; }
+@media (max-width: 365px) {
+  html[lang="ja"] body.tide .tide-scenery .product-showcase .demo-trigger { padding-inline: 7px 10px; gap: 4px; }
+}
 .refined .product-showcase .showcase-note {
   margin: 0; width: auto; gap: 7px; color: #d5e9e9; font-size: 11px; line-height: 1.7;
 }

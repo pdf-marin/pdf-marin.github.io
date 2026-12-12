@@ -82,6 +82,13 @@
   }
   const demoLink = $('a[data-video]');
   if (demoLink && typeof dialog?.showModal === 'function') {
+    const failure = $('#video-error');
+    failure.querySelector('a').href = demoLink.href;
+    video.addEventListener('error', () => {
+      if (!dialog.open || !video.error) return;
+      video.hidden = true;
+      failure.hidden = false;
+    });
     const button = document.createElement('button');
     button.type = 'button';
     button.className = demoLink.className;
@@ -89,10 +96,10 @@
     button.setAttribute('aria-controls', dialog.id);
     button.append(...demoLink.childNodes);
     button.addEventListener('click', () => {
+      failure.hidden = true;
       video.hidden = false;
-      video.poster = 'assets/shots/basics-poster.jpg';
+      video.poster = demoLink.dataset.poster;
       video.src = demoLink.href;
-      $('#dialog-title').textContent = 'PDF MARINの操作デモ（35秒・音声なし）';
       showMedia(button);
       video.play().catch(() => { /* Native controls remain available. */ });
     });
@@ -104,7 +111,9 @@
     if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     video.pause(); video.removeAttribute('src'); video.load();
+    video.removeAttribute('poster');
     document.body.style.overflow = '';
     mediaTrigger?.focus({preventScroll: true});
   });
