@@ -57,6 +57,8 @@
 .tide-mac .gallery :focus-visible { outline: 3px solid #17528c; outline-offset: 2px; }
 .tide-mac .screen-preview { color: var(--deep); background: white; border-color: var(--hairline); }
 .tide-mac .screen-stage { background: #e6eff3; }
+.tide-mac .screen-stage img[hidden] {display:none}
+.tide-mac .screen-zoom:disabled {opacity:.6;cursor:default}
 .tide-mac .screen-head, .tide-mac .screen-tools { border-color: var(--hairline); }
 .tide-mac .screen-platform, .tide-mac .screen-original { color: var(--sea); }
 .tide-mac .screen-head .screen-platform { font-weight: 700; font-size: 13px; }
@@ -132,7 +134,7 @@
 }
 .tide-mac .story .section-desc { margin-block: 20px 25px; max-width: 32em; }
 .tide-mac .story .story-visual {
-  display: block; position: relative; width: 100%; min-height: 0;
+  display: block; position: relative; width: 100%; min-height: 0; overflow: visible;
   aspect-ratio: 560/350; border: none; border-radius: 0; background: none;
 }
 .tide-mac .story-visual::before {

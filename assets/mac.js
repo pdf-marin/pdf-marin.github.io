@@ -33,7 +33,12 @@
   document.addEventListener('focusin', closeOutside);
   document.addEventListener('click', closeOutside);
   const wide = window.matchMedia('(min-width: 761px)');
-  wide.addEventListener('change', event => { if (event.matches) setOpen(false); });
+  wide.addEventListener('change', event => {
+    const focused = document.activeElement;
+    setOpen(false);
+    if (!event.matches && nav.contains(focused)) button.focus({preventScroll: true});
+    if (event.matches && focused === button) nav.querySelector('a')?.focus({preventScroll: true});
+  });
 })();
 
 // The three original-image links remain available without the enhanced gallery.
@@ -63,6 +68,7 @@
     panels[index].setAttribute('aria-labelledby', tab.id);
     tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       let next;
       switch (event.key) {
         case 'ArrowLeft': next = index - 1; break;
@@ -99,14 +105,29 @@
     stage.classList.toggle('is-zoomed', expanded);
     zoom.setAttribute('aria-pressed', String(expanded));
     zoom.textContent = expanded ? '全体を表示' : '画像を拡大';
-    hint.textContent = '「' + title.textContent + '」' + (expanded ? 'を拡大しています。スクロールして細部を確認できます。' : 'の画像全体を表示しています。');
+    if (!zoom.disabled) hint.textContent = '「' + title.textContent + '」' + (expanded ? 'を拡大しています。スクロールして細部を確認できます。' : 'の画像全体を表示しています。');
     stage.scrollTop = stage.scrollLeft = 0;
   };
+  function updateScreenStatus() {
+    if (!original.complete || original.src !== openers[selected].href) return;
+    const failed = !original.naturalWidth;
+    zoom.disabled = failed;
+    original.hidden = failed;
+    if (failed) {
+      hint.textContent = '画像を読み込めませんでした。別の画像を選ぶか、「元の画像」をお試しください。';
+    } else {
+      setZoom(stage.classList.contains('is-zoomed'));
+    }
+  }
+  original.addEventListener('load', updateScreenStatus);
+  original.addEventListener('error', updateScreenStatus);
   const loadScreen = index => {
     select(index);
     const opener = openers[selected];
     const thumbnail = opener.querySelector('img');
-    original.src = opener.href;
+    zoom.disabled = true;
+    original.hidden = true;
+    hint.textContent = '画像を読み込んでいます…';
     original.alt = thumbnail.alt;
     stage.style.setProperty('--image-width', thumbnail.getAttribute('width') + 'px');
     originalLink.href = opener.href;
@@ -114,6 +135,8 @@
     screenPlatform.textContent = galleryTitle.textContent;
     count.textContent = (selected + 1) + ' / ' + tabs.length;
     setZoom(false);
+    original.src = opener.href;
+    if (original.complete && original.naturalWidth) updateScreenStatus();
   };
   const show = index => {
     if (dialog.open || awaitingBack) return;

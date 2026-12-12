@@ -40,6 +40,7 @@
     button.setAttribute('aria-controls', 'excel-workflow-panel-' + (index + 1));
     button.addEventListener('click', () => select(index));
     button.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       let next;
       if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
       else if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;

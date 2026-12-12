@@ -16,6 +16,7 @@
       : ['いつものスカーフ','お正月','バレンタイン','ミモザ','桜日和','こどもの日','雨の日','七夕','海の日','お月見','ハロウィン','もみじ','クリスマス'];
     const sprite = new Image();
     let ready = false, current = -1, busy = false, bounce;
+    reduce.addEventListener?.('change', () => { if (reduce.matches) bounce?.cancel(); });
     pup.hidden = false;
     const load = () => {
       if (!sprite.getAttribute('src')) sprite.src = pup.dataset.wardrobe;

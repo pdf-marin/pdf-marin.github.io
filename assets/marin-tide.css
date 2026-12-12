@@ -286,6 +286,9 @@ body.tide .tide-scenery .hero-copy .hero-actions .btn > span {min-width:0}
  html body.tide .site-footer .footer-bottom {justify-items:start}
  html body.tide .tide-scenery .product-showcase .showcase-bottom > .showcase-note {flex-shrink:1}
  html body.tide .tide-scenery .tide-friend {width:min(34%,140px)}
+ /* Keep the outfit name clear of the caption and demo link below. */
+ .tide-scenery .tide-pup .pup-tag {bottom:100%;left:45%;transform:translate(-50%,3px)}
+ .tide-scenery .tide-pup:is(:focus-visible,:hover) .pup-tag {transform:translate(-50%,-2px)}
 }
 @keyframes tide-welcome {from {translate:0 13px;opacity:.5}to{translate:0 0;opacity:1}}
 @keyframes tide-underline {from {transform:scaleX(0)}to{transform:scaleX(1)}}

@@ -248,23 +248,30 @@ body.tide #updates .release-notes {
 body.tide #updates .release-notes :is(p,ul) { max-width:76ch }
 body.tide #updates .release-notes h3 { font-size:18px; margin:26px 0 9px }
 body.tide #updates .release-archive { margin-top:8px }
+body.tide #public-ideas .ideas-toolbar[hidden] {display:none}
 body.tide #updates .release-archive>summary { font-size:14px; min-height:52px }
 
-/* Final call to action. Dark ink against the pale main page. */
+/* A light shoreline carries the hero palette through the download panel. */
 body.tide #download { padding:0 0 clamp(52px,6.8vw,100px); background:white }
 body.tide #download .download-panel {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,31%);
   align-items:center; gap:clamp(24px,5vw,76px); padding:clamp(32px,4.45vw,68px);
-  border:0; border-radius:28px; color:white; text-align:start;
-  background:radial-gradient(ellipse at 98% 110%,#126b62,transparent 63%),#0c393f;
-  box-shadow:0 20px 40px -28px #0c393f66;
+  border:1px solid #c7e8e1; border-radius:28px; color:var(--deep); text-align:start;
+  background:
+    radial-gradient(ellipse 53% 38px at 85% calc(100% + 8px),#77dcc444 98%,transparent 100%),
+    radial-gradient(ellipse 60% 31px at 24% calc(100% + 11px),#8cdedc44 98%,transparent 100%),
+    radial-gradient(ellipse at 95% 5%,#d1f6eb,transparent 62%),
+    linear-gradient(117deg,#f2fcf9 5%,#e8f9f7 55%,#e3f6fc);
+  box-shadow:0 17px 35px -30px #227a7038;
 }
 body.tide #download .download-panel h2 {
-  color:#fff; font-size:clamp(25px,2.45vw,36px); line-height:1.36; letter-spacing:-.025em; text-wrap:balance;
+  color:#123e42; font-size:clamp(25px,2.45vw,36px); line-height:1.36; letter-spacing:-.025em; text-wrap:balance;
 }
-body.tide #download .download-panel p { color:#d6ece8; font-size:14px; line-height:1.88; text-wrap:pretty }
-body.tide #download .download-panel .eyebrow { justify-content:flex-start; color:#97efd9; font-size:11.5px }
-body.tide #download .download-panel p a { color:white; text-decoration:underline; text-underline-offset:4px }
+body.tide #download .download-panel p { color:#36595e; font-size:14px; line-height:1.88; text-wrap:pretty }
+body.tide #download .download-panel .eyebrow { justify-content:flex-start; color:#097165; font-size:11.5px; margin-top:0 }
+body.tide #download .download-panel h2 span { display:inline-block; max-width:100% }
+body.tide #download .download-actions :is([data-size],[data-version]) { white-space:nowrap }
+body.tide #download .download-panel p a { color:#00675d; text-decoration:underline; text-underline-offset:4px }
 body.tide #download .download-actions {
   display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:0; min-width:0;
 }
@@ -273,12 +280,12 @@ body.tide #download .download-actions .btn {
   max-width:none; height:auto; min-height:56px; font-size:15px; font-weight:650; padding:13px 16px;
   margin:0; border-radius:13px; line-height:1.5; text-align:center; white-space:normal;
 }
-body.tide #download .btn.store-primary { background:#fff; border:1px solid white; color:var(--deep) }
-body.tide #download .btn.secondary { background:#ffffff08; border:1px solid #99ccc1; color:white }
-body.tide #download .btn.store-primary:hover { background:#d9faef }
-body.tide #download .btn.secondary:hover { background:#ffffff1f; border-color:white }
-body.tide #download .download-actions small { font-size:12.5px; color:#d6ece8; line-height:1.75; margin-top:1px }
-body.tide #download :focus-visible { outline-color:#abead7 }
+body.tide #download .btn.store-primary { background:#08796a; border:1px solid #08796a; color:white; box-shadow:0 6px 15px -8px #06655866 }
+body.tide #download .btn.secondary { background:#fff; border:1px solid #93c9c0; color:#134844; box-shadow:0 4px 10px -8px #13484438 }
+body.tide #download .btn.store-primary:hover { background:#056859; border-color:#056859 }
+body.tide #download .btn.secondary:hover { background:#f8fffc; border-color:#378b7e; color:#006457 }
+body.tide #download .download-actions small { font-size:12.5px; color:#43636a; line-height:1.75; margin-top:1px }
+body.tide #download :focus-visible { outline:3px solid #075d56; outline-offset:4px }
 
 @media(min-width:1041px) {
   body.tide:lang(en) #features .feature-card h3 { min-height:2.72em }
@@ -347,7 +354,9 @@ body.tide #download :focus-visible { outline-color:#abead7 }
   body.tide #report .feedback-form { padding:20px 16px }
   body.tide #report .form-row { grid-template-columns:minmax(0,1fr) }
   body.tide #report .form-footer .send { width:100% }
-  body.tide #download .download-panel { padding:27px 21px; border-radius:20px }
+  body.tide #download .download-panel { padding:27px 21px 36px; border-radius:20px }
+  body.tide:lang(ja) #download .download-panel p { word-break:auto-phrase; line-break:strict }
+  body.tide:lang(ja) #download .download-panel h2+p { text-wrap:balance }
   body.tide #download .download-actions .btn { min-height:53px; font-size:14px }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {

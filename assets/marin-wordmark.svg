@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1564" height="250" viewBox="0 0 1564 250" role="img" aria-label="PDF MARIN">
- <path d="M25 211V39H83A52 52 0 0 1 83 143H25 M190 39H231A86 86 0 0 1 231 211H190Z M378 211V39H494M378 121H477" stroke-width="46" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#102f39"/>
+ <defs>
+  <linearGradient id="pdfLetters" href="#wmLetters" gradientUnits="userSpaceOnUse" x1="0" y1="16.5" x2="0" y2="233.5"/>
+ </defs>
+ <path d="M25 211V39H83A52 52 0 0 1 83 143H25 M190 39H231A86 86 0 0 1 231 211H190Z M378 211V39H494M378 121H477" stroke-width="46" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="url(#pdfLetters) #107769"/>
  <g transform="translate(324 -233)"><g id="wordmark">
   <defs>
     <linearGradient id="wmLetters" gradientUnits="userSpaceOnUse" x1="0" y1="249.5" x2="0" y2="466.5">
