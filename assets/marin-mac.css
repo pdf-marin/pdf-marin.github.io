@@ -1,0 +1,214 @@
+/* Mac preview. mac.js owns the selected tab, Windows release label and modal. */
+.tide.tide-mac .gallery {
+  --panel-edge: clamp(12px, 1.35vw, 20px);
+  color: var(--deep); border: 1px solid #fff;
+  border-radius: clamp(18px, 2vw, 26px);
+  padding: var(--panel-edge);
+  background: linear-gradient(140deg, #fffffffa, #f6fcfff0 64%, #eefafae8);
+  box-shadow: inset 0 0 0 1px #6286a022, 0 4px 8px -6px #113b5930,
+    0 30px 55px -23px #275a7866;
+}
+.tide-mac .gallery-heading {
+  justify-content: flex-start; flex-wrap: wrap;
+  margin: 0 3px clamp(9px, 1.1vw, 16px); gap: 6px 9px;
+}
+.tide-mac .gallery-heading .icon { order: -1; color: var(--sea); width: 20px; height: 20px; }
+.tide-mac .gallery-heading h2 {
+  font-size: clamp(14px, 1.08vw, 16px); color: var(--deep); letter-spacing: .01em;
+  font-weight: 700; line-height: 1.5;
+}
+.tide-mac .mac-status {
+  font-size: 12px; font-weight: 600; color: #455b77;
+  line-height: 1.65; margin-left: auto;
+}
+.tide-mac .gallery-tabs {
+  border-radius: 13px; background: #e6eff4;
+  padding: 4px; margin-bottom: var(--panel-edge); gap: 3px;
+}
+.tide-mac .gallery-tabs button {
+  position: relative; min-height: 44px; border-radius: 10px;
+  font-size: clamp(13px, 1vw, 14px); letter-spacing: -.01em;
+  color: #415774;
+}
+.tide-mac .gallery-tabs button[aria-selected="true"] {
+  color: #fff; border-color: #125b71;
+  background: linear-gradient(120deg, #126975, #175777);
+  box-shadow: 0 3px 7px -3px #00385766, inset 0 1px #fff2;
+}
+.tide-mac .gallery-tabs button[aria-selected="true"] .icon { stroke-width: 2; }
+.tide-mac .gallery-tabs .icon { width: 18px; height: 18px; }
+.tide-mac .preview-open {
+  padding: 0; aspect-ratio: 1.872;
+  border: 0; border-radius: 10px; box-shadow: 0 0 0 1px #25678520;
+  background: linear-gradient(138deg, #e0f1f5, #e1e8f5 55%, #daf4f1);
+  overflow: hidden;
+}
+.tide-mac .preview-open::before {
+  border: 1px solid #0c44501a; background: none; opacity: 1;
+  z-index: 1;
+}
+.tide-mac .preview-open > img, .tide-mac .preview-open picture { filter: none; }
+.tide-mac .preview-zoom {
+  z-index: 1; right: 12px; bottom: 12px; padding: 7px 13px;
+  color: var(--deep); border-color: #bbd2db; border-radius: 24px;
+  box-shadow: 0 2px 10px #162d4624;
+}
+.tide-mac .preview-zoom .icon { color: var(--sea); width: 17px; height: 17px; stroke-width: 2; }
+.tide-mac .gallery :focus-visible { outline: 3px solid #17528c; outline-offset: 2px; }
+.tide-mac .screen-preview { color: var(--deep); background: white; border-color: var(--hairline); }
+.tide-mac .screen-stage { background: #e6eff3; }
+.tide-mac .screen-head, .tide-mac .screen-tools { border-color: var(--hairline); }
+.tide-mac .screen-platform, .tide-mac .screen-original { color: var(--sea); }
+.tide-mac .screen-head .screen-platform { font-weight: 700; font-size: 13px; }
+.tide-mac .screen-tools button, .tide-mac .screen-close {
+  border-radius: 12px; border-color: #b5cbd5; color: #175d74;
+}
+.tide-mac .screen-tools [aria-pressed="true"] { color: white; background: var(--sea); }
+.tide-mac .screen-preview::backdrop { background: #0c2537c9; }
+
+/* Availability stays alongside the preview, including without JavaScript. */
+.tide.tide-mac .release-info {
+  display: grid; grid-template-columns: auto 1fr auto;
+  margin-top: clamp(23px, 2.2vw, 34px); gap: 12px 18px;
+  background: #fffffff5; color: var(--deep);
+  box-shadow: 0 9px 28px -17px #184a6644;
+  padding: clamp(16px, 1.65vw, 24px) clamp(18px, 2.4vw, 34px);
+  border-radius: 20px; border: 1px solid #def0f0;
+}
+.tide-mac .release-icon {
+  width: 50px; height: 50px; border: none;
+  background: #ddf4f4; color: #146579; border-radius: 16px;
+}
+.tide-mac .release-icon .icon { width: 28px; height: 28px; }
+.tide-mac .release-info h2 { color: var(--deep); font-size: 17px; font-weight: 700; }
+.tide-mac .release-info p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-top: 3px; }
+.tide-mac .release-info .text-link { color: var(--sea); }
+
+/* Illustrations are examples of intent, separate from the Windows screenshots. */
+.tide-mac :is(.direction,.story) > .wrap { width: var(--tide-page); }
+.tide.tide-mac .direction {
+  background: white; padding-block: clamp(58px, 5.3vw, 80px) clamp(70px, 7.6vw, 116px);
+}
+.tide-mac :is(.story, .direction) .eyebrow { color: var(--sea); letter-spacing: .055em; }
+.tide-mac :is(.story, .direction) h2 { color: var(--deep); line-height: 1.34; letter-spacing: -.025em; }
+.tide-mac :is(.story, .direction) .section-desc {
+  color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.95;
+}
+.tide-mac .direction .section-head {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: clamp(12px, 2vw, 30px);
+  margin-bottom: clamp(30px, 3.2vw, 46px);
+}
+.tide-mac .direction .section-desc { margin-bottom: .28em; text-wrap: pretty; }
+.tide-mac .direction .feature-grid { gap: clamp(20px, 2vw, 30px); }
+.tide-mac .direction .feature-card { border: 0; background: none; padding: 0; border-radius: 0; }
+.tide-mac .feature-card .feature-top, .tide-mac .feature-art > * { display: none; }
+.tide-mac .feature-art.art-pages { --scene: url("marin-mac-pages.svg"); background: #daf5f1; }
+.tide-mac .feature-art.art-annotate { --scene: url("marin-mac-note.svg"); background: #ffecd5; }
+.tide-mac .feature-art.art-focus { --scene: url("marin-mac-reading.svg"); background: #ebedff; }
+.tide-mac .direction .feature-art {
+  border: 0; border-radius: 19px; height: auto; aspect-ratio: 1.8;
+  margin: 0 0 24px;
+}
+.tide-mac .direction .feature-art::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--scene) center / cover no-repeat;
+}
+.tide-mac .direction .feature-card h3 {
+  color: var(--deep); font-weight: 700; font-size: clamp(19px, 1.55vw, 24px);
+  letter-spacing: -.01em; margin-inline: 3px;
+}
+.tide-mac .direction .feature-card > p {
+  margin: 10px 3px 0; color: var(--muted);
+  font-size: clamp(15px, 1.1vw, 16px); line-height: 1.9; text-wrap: pretty;
+}
+.tide.tide-mac .story {
+  border: 0; padding-block: clamp(60px, 6.3vw, 92px);
+  background: radial-gradient(ellipse at 74% 52%, #fff7dd 0, transparent 48%),
+    linear-gradient(125deg, #f2fbfc, #ebf8f7 48%, #eef4ff);
+}
+.tide-mac .story-grid {
+  grid-template-columns: minmax(0,1.04fr) minmax(0,1fr);
+  gap: clamp(28px, 4.1vw, 62px);
+}
+.tide-mac .story .section-desc { margin-block: 20px 25px; max-width: 32em; }
+.tide-mac .story .story-visual {
+  display: block; position: relative; width: 100%; min-height: 0;
+  aspect-ratio: 560/350; border: none; border-radius: 0; background: none;
+}
+.tide-mac .story-visual::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("marin-mac-inlet.svg") center / contain no-repeat;
+}
+.tide-mac .story .mac-pup {
+  position: absolute; width: 63%; height: auto; right: 6%; bottom: 10.2%;
+}
+@media (max-width: 960px) {
+  .tide.tide-mac .release-info { max-width: 660px; margin-inline: auto; }
+  .tide-mac :is(.direction,.story) > .wrap { max-width: 660px; }
+  .tide-mac .direction .section-head { grid-template-columns: .9fr 1.1fr; }
+  .tide-mac .direction .feature-grid { gap: 20px; }
+  .tide-mac .direction .feature-card h3 { font-size: 18px; }
+  .tide-mac .direction .feature-card > p { line-height: 1.8; }
+  .tide-mac .story-grid { grid-template-columns: 1.14fr 1fr; }
+  .tide-mac .story h2 { font-size: clamp(28px, 3.3vw, 32px); }
+}
+@media (max-width: 800px) {
+  .tide-mac .direction .feature-grid { gap: 30px; }
+  .tide-mac .direction .feature-card {
+    display: grid; grid-template-columns: minmax(180px, .85fr) minmax(0, 1.15fr);
+    gap: 6px clamp(20px, 3vw, 28px);
+  }
+  .tide-mac .direction .feature-art, .tide-mac .direction .feature-card > p { margin-block: 0; }
+  .tide-mac .direction .feature-card h3 { font-size: 20px; }
+  .tide-mac .direction .section-head { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 740px) {
+  .tide.tide-mac .release-info { grid-template-columns: auto 1fr; gap: 8px 13px; padding-bottom: 10px; }
+  .tide-mac .release-info .text-link { grid-column: 2; margin: 0; justify-self: start; }
+  .tide-mac .release-icon { align-self: start; width: 42px; height: 42px; border-radius: 13px; }
+  .tide-mac .release-icon .icon { width: 24px; height: 24px; }
+  .tide-mac .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .tide-mac .story .story-visual { max-width: 455px; margin-inline: auto; }
+}
+@media (max-width: 540px) {
+  .tide-mac .gallery-heading { margin: 2px 1px 10px; gap: 6px; }
+  .tide-mac .gallery-heading h2 { font-size: 13px; }
+  .tide-mac .mac-status { font-size: 11px; }
+  .tide-mac .gallery-heading .icon, .tide-mac .gallery-tabs .icon { width: 16px; height: 16px; }
+  .tide-mac .gallery-tabs { gap: 2px; padding: 3px; border-radius: 11px; }
+  .tide-mac .gallery-tabs button { flex-direction: column; gap: 3px; font-size: 12px; padding: 7px 0; }
+  .tide-mac .preview-zoom { right: 6px; bottom: 6px; font-size: 11px; padding: 4px 8px; }
+  .tide-mac .preview-zoom .icon { width: 15px; height: 15px; }
+  .tide.tide-mac .release-info { margin-top: 23px; padding-inline: 14px; gap: 3px 12px; }
+  .tide-mac .release-info h2 { font-size: 16px; }
+  .tide-mac .release-info p { font-size: 14px; }
+  .tide.tide-mac .direction { padding-block: 58px; }
+  .tide-mac .direction .feature-grid { gap: 35px; }
+  .tide-mac .direction .feature-card { display: block; }
+  .tide-mac .direction .feature-card h3 { margin-top: 17px; font-size: 21px; }
+  .tide-mac .direction .feature-card > p { margin-top: 7px; }
+  .tide.tide-mac .story { padding-block: 50px 38px; }
+  .tide-mac .story .section-desc { margin-block: 14px 19px; }
+}
+@media (max-width: 374px) {
+  .tide-mac .gallery-heading .icon { display: none; }
+  .tide-mac .gallery-tabs button { font-size: 11px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tide-mac .gallery-tabs [aria-selected="false"]:hover { color: #155573; background: #fff; }
+  .tide-mac .preview-open:hover .preview-zoom { border-color: var(--sea); }
+  .tide-mac .screen-tools button:not([aria-pressed="true"]):hover, .tide-mac .screen-close:hover { background: #e6f5f7; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .tide-mac .direction .feature-art::before { transition: transform .56s cubic-bezier(.22,.65,.29,1); }
+    .tide-mac .direction .feature-card:hover .feature-art::before { transform: scale(1.055); }
+  }
+  .tide-mac .story .mac-pup { transform-origin: 60% 96%; transition: transform .46s cubic-bezier(.22,.8,.3,1); }
+  .tide-mac .story-grid:has(.btn:is(:hover, :focus-visible)) .mac-pup { transform: rotate(-2deg) scale(1.025); }
+}
+@media (forced-colors: active) {
+  .tide-mac .gallery-tabs button[aria-selected="true"] { border: 2px solid Highlight; }
+  .tide-mac .gallery-tabs [aria-selected="true"] .icon { color: Highlight; }
+  .tide-mac .gallery :focus-visible { outline: 3px solid Highlight; }
+}

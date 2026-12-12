@@ -20,8 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;750&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/mac.css?v=20261201-gallery">
   <script src="assets/mac.js?v=20261201-copy" defer></script>
+<link rel="stylesheet" href="assets/marin-tide.css">
+<link rel="stylesheet" href="assets/marin-mac.css">
+<script defer src="assets/marin-tide.js"></script>
 </head>
-<body>
+<body class="tide tide-mac">
   <a class="skip-link" href="#main">本文へ移動</a>
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
@@ -40,7 +43,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#main" aria-label="PDF MARIN for Macの先頭へ"><img src="assets/icon-128-lossless.webp" width="38" height="38" alt=""><span>PDF <span>MARIN</span></span><span class="brand-platform">for Mac</span></a>
+      <a class="brand" href="#main" aria-label="PDF MARIN for Macの先頭へ"><img class="tide-logo" width="1564" height="250" src="assets/marin-wordmark.svg" alt="PDF MARIN"><span class="brand-platform">for Mac</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く" hidden><span></span><span></span></button>
       <nav class="nav" id="site-nav" aria-label="メインメニュー">
         <a href="#preview">参考画面</a>
@@ -54,7 +57,17 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <div class="hero-layout">
+        <div class="tide-scenery"><div class="tide-coast" aria-hidden="true"><div class="tide-sun"></div>
+ <svg class="tide-waves" viewBox="0 0 1600 202" preserveAspectRatio="none">
+  <path class="tide-far" d="M0 91Q142 69 221 113T465 139C735 166 1024 43 1188 82Q1250 80 1300 71T1450 62Q1515 48 1600 0V202H0Z"/>
+  <path class="tide-mid" d="M0 72C195 141 264 129 539 135C875 145 1095 45 1355 79Q1496 78 1600 35V202H0Z"/>
+  <g class="tide-foam" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"><path d="M80 123h77m12 0h22m45 22h89m214 13h66m36-10h103m77-31h61m18 0h23m64-19h82m128 24h52m90-9h51m131-24h86m8 0h19"/></g>
+  <path class="tide-front" d="M-90 146C162 74 385 235 751 135S1335 189 1690 38V212H-90Z"/>
+  <path d="M0 150C239 227 463 162 667 155C1009 134 1225 225 1600 111V206H0Z" fill="white"/>
+ </svg></div><svg aria-hidden="true" class="tide-flight" viewBox="0 0 242 108" fill="none">
+ <path class="flight-line" d="M3 97C68 108 136 52 102 43C68 34 90 114 189 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7"/>
+ <g class="paper-plane" stroke-linejoin="round"><path d="m171 26 66-22-26 54-14-18-11 11-1-19Z" fill="#fffdf3" stroke="#158c89" stroke-width="1.8"/>
+ <path d="m186 33 46-26-37 32-8 9Z" fill="#59ccc1"/><path d="m195 39 39-32-24 48Z" fill="#a6ece2"/></g></svg><div class="hero-layout">
           <div class="hero-copy">
             <p class="hero-platform"><span class="status-dot" aria-hidden="true"></span>Mac版を開発中</p>
             <h1 id="hero-title">PDFの作業を、<br><span>Macでも自由に。</span></h1>
@@ -66,7 +79,7 @@
           </div>
 
           <section class="gallery" id="preview" aria-labelledby="gallery-title">
-            <div class="gallery-heading"><h2 id="gallery-title">Windows版の参考画面</h2><svg class="icon" aria-hidden="true"><use href="#i-view"/></svg></div>
+            <div class="gallery-heading"><h2 id="gallery-title">Windows版の参考画面</h2><svg class="icon" aria-hidden="true"><use href="#i-view"/></svg><span class="mac-status">Mac版は開発中</span></div>
             <div class="gallery-tabs" role="tablist" aria-label="Windows版の参考画面を選ぶ" hidden>
               <button type="button" role="tab" id="tab-home" aria-controls="shot-home" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg>閲覧・注釈</button>
               <button type="button" role="tab" id="tab-organize" aria-controls="shot-organize" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pages"/></svg>ページ整理</button>
@@ -99,6 +112,7 @@
           </section>
         </div>
 
+        </div>
         <aside class="release-info" aria-labelledby="release-title">
           <div class="release-icon"><svg class="icon" aria-hidden="true"><use href="#i-mac"/></svg></div>
           <div><h2 id="release-title">Mac版の対応機能</h2><p>Mac版で使える機能は、決まり次第お知らせします。</p></div>
@@ -138,10 +152,11 @@
           <p class="section-desc">PDF MARINは、使う方から寄せられた声をもとに改良を重ねてきました。Mac版の開発状況も公式Xでお知らせします。</p>
           <a class="btn" href="https://x.com/PDFMARIN" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>公式Xで開発状況を見る<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
-        <div class="story-visual" aria-hidden="true">
-          <div class="story-orbit"></div>
-          <div class="story-center"><img src="assets/icon-256-lossless.webp" alt="" width="104" height="104" loading="lazy"></div>
-          <div class="story-signature">PDF MARIN <span>for Mac</span></div>
+        <div class="story-visual"><div class="tide-friend mac-pup">
+    <noscript><img class="tide-plain" src="assets/marin-pup.webp" width="730" height="490" alt=""></noscript><button class="tide-pup" type="button" hidden data-wardrobe="assets/marin-season.svg" aria-label="犬の着せ替え">
+      <span class="tide-art"><img class="tide-companion" width="730" height="490" src="assets/marin-pup.webp" loading="lazy" alt=""><span class="tide-outfit"></span></span>
+      <span class="pup-tag" aria-hidden="true">着せ替え</span>
+    </button><span class="pup-live" role="status"></span></div>
         </div>
       </div>
     </section>
@@ -163,6 +178,6 @@
     </div>
   </dialog>
 
-  <footer class="site-footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="#main"><img src="assets/icon-128-lossless.webp" width="32" height="32" alt=""><span>PDF <span>MARIN</span></span><span class="brand-platform">for Mac</span></a><p>PDFの作業を、Macでも自由に。</p></div><nav class="footer-links" aria-label="フッターメニュー"><a href="#direction">Mac版について</a><a href="#preview">参考画面</a><a href="./">Windows版（日本語）</a><a href="en/" lang="en" hreflang="en">Windows (English)</a><a href="https://x.com/PDFMARIN" target="_blank" rel="noopener noreferrer">公式X ↗</a></nav></div><div class="footer-bottom"><span>© 2026 PDF MARIN</span></div></div></footer>
+  <footer class="site-footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="#main"><img class="tide-logo" width="1564" height="250" src="assets/marin-wordmark.svg" alt="PDF MARIN"><span class="brand-platform">for Mac</span></a><p>PDFの作業を、Macでも自由に。</p></div><nav class="footer-links" aria-label="フッターメニュー"><a href="#direction">Mac版について</a><a href="#preview">参考画面</a><a href="./">Windows版（日本語）</a><a href="en/" lang="en" hreflang="en">Windows (English)</a><a href="https://x.com/PDFMARIN" target="_blank" rel="noopener noreferrer">公式X ↗</a></nav></div><div class="footer-bottom"><img class="tide-project" src="assets/marin-project.svg" width="976" height="355" loading="lazy" alt="MARIN PROJECT"><span>© 2026 PDF MARIN</span></div></div></footer>
 </body>
 </html>

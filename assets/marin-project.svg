@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="355" viewBox="256 241 976 355" role="img" aria-label="MARIN PROJECT">
+<g id="wordmark">
+  <defs>
+    <linearGradient id="wmLetters" gradientUnits="userSpaceOnUse" x1="0" y1="249.5" x2="0" y2="466.5">
+      <stop offset="0" stop-color="#5BA791"/>
+      <stop offset=".52" stop-color="#5CA690"/>
+      <stop offset="1" stop-color="#5BA48F"/>
+    </linearGradient>
+    <linearGradient id="wmRibbon" gradientUnits="userSpaceOnUse" x1="545" y1="0" x2="1087.5" y2="0">
+      <stop offset="0" stop-color="#79D1FC"/>
+      <stop offset=".15" stop-color="#88D7FE"/>
+      <stop offset=".29" stop-color="#ADE4FE"/>
+      <stop offset=".38" stop-color="#B9E8FE"/>
+      <stop offset=".48" stop-color="#A5E7FC"/>
+      <stop offset=".523" stop-color="#93E7F5"/>
+      <stop offset=".575" stop-color="#6FE3DD"/>
+      <stop offset=".61" stop-color="#60DDD3"/>
+      <stop offset=".65" stop-color="#6AE5D9"/>
+      <stop offset=".696" stop-color="#7BF3E1"/>
+      <stop offset=".773" stop-color="#89F9E0"/>
+      <stop offset=".89" stop-color="#B3FCE1"/>
+      <stop offset="1" stop-color="#B5FBE0"/>
+    </linearGradient>
+    <linearGradient id="wmISea" gradientUnits="userSpaceOnUse" x1="965" y1="247.7" x2="965" y2="459">
+      <stop offset="0" stop-color="#19A58D"/>
+      <stop offset=".1" stop-color="#1CA791"/>
+      <stop offset=".246" stop-color="#29B9A5"/>
+      <stop offset=".44" stop-color="#35D5C1"/>
+      <stop offset=".53" stop-color="#42DFC9"/>
+      <stop offset=".66" stop-color="#64EDCF"/>
+      <stop offset=".81" stop-color="#82F9CD"/>
+      <stop offset="1" stop-color="#A6FED6"/>
+    </linearGradient>
+  </defs>
+  <g id="wmGreenLetters" fill="url(#wmLetters)">
+    <path id="wmM" d="M263.5 278.5 C263.5 262.6 276 249.8 291.9 249.8 C301 249.8 310.2 254.1 315.9 261.6 L394.7 361.8 L466.3 262.1 C471.6 254.3 481.4 249.6 490.6 249.6 C506.4 249.6 519.2 262.4 519.2 278 L519.2 408.1 C519.2 417.4 528.5 423.4 536.7 417.7 L585.9 381.3 L547.6 448.3 C540.3 460.1 524.6 467 511.6 467 C489.4 467 471.4 449.3 471.4 426.3 L471.4 323.7 L416.3 399 C405.9 413.7 381.4 413.8 370.8 399 L313 324.6 V441.3 C313 454.7 302.1 465.8 288.3 465.8 C274.5 465.8 263.5 454.8 263.5 441.3 Z"/>
+    <path id="wmA" d="M542.3 383.9 L602.4 268.2 C608.2 257.3 619.2 249.8 631.4 249.8 C644.4 249.8 655.2 257.5 660.4 268.7 L738.8 435.2 C744.1 446.5 738.6 459.8 727.5 464 C717.1 468.3 705.4 464.1 700.7 453.8 L627.5 300.3 L596.1 358 L550 390.8 C545.1 394.3 539.4 389.6 542.3 383.9 Z"/>
+    <path id="wmR" fill-rule="evenodd" d="M745.8 278.2 C745.8 262.4 757.6 249.8 773.5 249.8 H837.8 C881.6 249.8 913.1 276.9 913.1 317.6 C913.1 350.8 889 376.6 854.7 381.5 L901 433.8 C906 439.5 906.6 447 902.5 451.3 L899.5 456.8 L883 453.7 L790.6 369 L790.8 443.6 C790.8 455.6 781.1 465.6 769 465.6 C756.8 465.6 747.2 455.9 747.2 443.7 Z M790.2 289.4 L790.5 346.8 H837.2 C854.8 346.8 867.3 334.9 867.3 317.6 C867.3 300.7 854.2 289.4 836.9 289.4 Z"/>
+    <path id="wmN" d="M1021.8 275.5 C1021.8 260.6 1033.9 249.5 1048.6 249.5 C1057.3 249.5 1066.3 253.6 1072.3 260.8 L1178.6 385.9 V272.7 C1178.6 259.7 1189.1 249.2 1202 249.2 C1214.9 249.2 1225.4 259.7 1225.4 272.7 V441.7 C1225.4 455.8 1214.7 465.9 1200.5 465.9 C1192 465.9 1183.8 462.8 1178.7 456.2 L1070.8 325.7 L1071.8 442.2 C1071.8 455.6 1061 466.1 1047.5 466.1 C1033.4 466.1 1021.8 454.9 1021.8 441.3 Z"/>
+  </g>
+  <path id="wmWave" fill="url(#wmRibbon)" d="M544.2 453.4 L584.7 381.3 C614.1 352.4 649.4 336.6 692.3 336.6 C797.5 336.6 872.5 439.9 955.8 439.9 C997.3 439.9 1038.8 406.1 1072.5 377.1 C1081.8 368.4 1092.6 377.7 1084.8 391.5 C1053.3 440.8 1000.2 471.5 953.4 471.5 C850.5 471.5 795.6 374.2 689.3 374.2 C630.1 374.2 593.2 402.1 544.2 453.4 Z"/>
+  <path id="wmI" fill="url(#wmISea)" d="M940.2 272.5 C940.2 258.7 951 247.7 964.9 247.7 C978.8 247.7 990 258.7 990 272.5 V434.2 C990 448.1 978.9 459 965.1 459 C951.3 459 940.2 448.1 940.2 434.2 Z"/>
+</g>
+
+ <g transform="translate(393 507)" fill="none" stroke="#41776d" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 60V0H26a18 18 0 0 1 0 36H0M111 60V0H137a17 17 0 0 1 0 34H111m22 0 23 26"/>
+ <circle cx="248" cy="30" r="31"/>
+ <path d="M341 48C349 69 384 64 384 40V0M495 0H453V60H495 M454 29H488M610 10a31 31 0 1 0 0 40M671 0H721M696 0V60"/>
+ </g></svg>

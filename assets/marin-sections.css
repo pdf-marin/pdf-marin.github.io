@@ -1,0 +1,367 @@
+/* Home-page sections, JA/EN. Keep interactive / hidden states with the original controllers. */
+body.tide :is(#features,#excel-demo,#language-details,#public-ideas,#report,#updates,#download) {
+  --ink:var(--deep); --body:var(--muted); --line:var(--hairline);
+  --teal:var(--sea); --teal-dark:#006352; --mint:var(--foam);
+  --paper-lift:0 18px 44px -28px rgb(6 75 62 / .21), 0 2px 3px rgb(6 75 62 / .025);
+  color:var(--deep);
+}
+body.tide :is(#features,#excel-demo,#language-details,#public-ideas,#report,#updates) {
+  padding-block:clamp(58px,6.6vw,104px);
+}
+body.tide :is(#features,#excel-demo,#updates) .section-head {
+  margin-bottom:clamp(25px,3.1vw,46px);
+  gap:clamp(20px,3vw,50px);
+}
+body.tide :is(#features,#excel-demo,#public-ideas,#report,#updates,#download) .eyebrow {
+  color:var(--sea); font-size:11.5px; line-height:1.6; font-weight:750;
+  letter-spacing:.145em; margin:0 0 14px; gap:12px;
+}
+body.tide :is(#features,#excel-demo,#public-ideas,#report,#updates,#download) .eyebrow::before {
+  content:""; flex:none; width:27px; height:3px; border-radius:3px; background:currentColor;
+}
+body.tide :is(#features,#excel-demo,#language-details,#public-ideas,#report,#updates) h2 {
+  font-size:clamp(30px,3.15vw,46px); line-height:1.32;
+  font-weight:750; letter-spacing:-.035em; color:var(--deep);
+  text-wrap:balance; overflow-wrap:anywhere;
+}
+body.tide:lang(en) :is(#features,#excel-demo,#language-details,#public-ideas,#report,#updates) h2 {
+  line-height:1.14; letter-spacing:-.046em;
+}
+body.tide :is(#features,#excel-demo,#public-ideas,#report,#updates) .section-desc {
+  color:var(--muted); font-size:clamp(15px,1.15vw,17px); line-height:1.85;
+  text-wrap:pretty;
+}
+body.tide :is(#features,#excel-demo,#updates) .section-head .section-desc { max-width:29em }
+body.tide :is(#features,#excel-demo,#language-details,#public-ideas,#report,#updates,#download) :focus-visible {
+  outline:3px solid #017765; outline-offset:4px;
+}
+
+/* Paper miniatures. Each illustration describes a different task. */
+body.tide #features { background:#fff }
+body.tide #features .feature-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.42vw,22px);
+  overflow:visible; border:0;
+}
+body.tide #features .feature-card {
+  --wash:#e4f6fc; --accent:#216a91; --figure:url("marin-feature-pages.svg");
+  --inset:clamp(18px,1.56vw,25px);
+  position:relative; display:flex; flex-direction:column; min-width:0;
+  padding:10px var(--inset) var(--inset); background:white;
+  border:1px solid var(--hairline); border-radius:22px; box-shadow:var(--paper-lift); transform:none;
+}
+body.tide #features .feature-card:nth-child(2) {
+  --wash:#fff0dc; --accent:#b74934; --figure:url("marin-feature-annotate.svg");
+}
+body.tide #features .feature-card:nth-child(3) {
+  --wash:#dcf7eb; --accent:#00755e; --figure:url("marin-feature-table.svg");
+}
+body.tide #features .feature-card:nth-child(4) {
+  --wash:#efedff; --accent:#66509e; --figure:url("marin-feature-compress.svg");
+}
+body.tide #features .feature-top {
+  flex:none; position:relative; float:none; margin:0 calc(10px - var(--inset)) 20px;
+  padding:0; height:clamp(115px,10.9vw,157px); overflow:hidden;
+  background:linear-gradient(145deg, #ffffff60, transparent 72%), var(--wash);
+  border-radius:14px;
+}
+body.tide #features .feature-top::after {
+  content:""; position:absolute; inset:3% 0; background:var(--figure) center/contain no-repeat;
+  transform-origin:50% 78%; pointer-events:none;
+}
+body.tide #features .feature-icon { display:none }
+body.tide #features .feature-number {
+  position:absolute; top:10px; left:13px; font-size:11px;
+  color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums;
+}
+body.tide #features .feature-card h3 {
+  font-size:clamp(19px,1.51vw,23px); margin:0;
+  letter-spacing:-.026em; color:var(--deep); line-height:1.36; text-wrap:balance;
+}
+body.tide #features .feature-card>p,
+body.tide #features .feature-card ul {
+  font-size:14px; color:var(--muted); line-height:1.72; text-wrap:pretty;
+}
+body.tide #features .feature-card>p { min-height:3.44em; margin:10px 0 0 }
+body.tide #features .feature-card ul {
+  padding:15px 0 0; border-top:1px solid #e3edea; margin:16px 0 0;
+  line-height:1.65; font-size:13.5px; color:#34565c;
+}
+body.tide #features .feature-card li { padding-inline-start:17px }
+body.tide #features .feature-card li+li { margin-top:6px }
+body.tide #features .feature-card li::before {
+  width:9px; height:5px; top:.59em; left:0; border-radius:0; background:none;
+  border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg);
+}
+body.tide #features .feature-card .card-link {
+  min-height:44px; align-self:flex-start; align-items:center; gap:9px;
+  margin:8px 0 -9px; color:#006752; font-size:14px; font-weight:700;
+}
+body.tide #features .card-link .icon { margin:0 }
+body.tide #features .card-link:hover { text-decoration:underline; text-underline-offset:4px }
+body.tide #features .more-capabilities {
+  margin:30px auto 0; gap:10px 23px; font-size:14px; line-height:1.65;
+  align-items:center; color:var(--muted);
+}
+body.tide #features .more-capabilities .icon { color:var(--sea); width:18px; height:18px }
+body.tide #features .more-capabilities span+span::before {
+  content:""; width:4px; height:4px; border-radius:50%; background:#77b8a8; margin-right:15px;
+}
+
+/* The Excel figures keep the original zoom targets and the mobile step switcher. */
+body.tide #excel-demo { background:linear-gradient(to bottom,#effaf6,#f5fbf9); border:0 }
+body.tide #excel-demo h2 span { color:var(--sea) }
+body.tide #excel-demo .excel-evidence {
+  padding:clamp(13px,2.2vw,32px); border:1px solid #cae2da; border-radius:23px;
+  box-shadow:var(--paper-lift); background:white;
+}
+body.tide #excel-demo .excel-images figcaption {
+  font-size:clamp(13px,1.02vw,15px); font-weight:650; color:var(--deep);
+}
+body.tide #excel-demo .excel-images figcaption span {
+  font-size:.88em; font-weight:750; color:var(--sea); letter-spacing:.04em;
+}
+body.tide #excel-demo .excel-arrow { color:var(--sea); font-size:21px }
+body.tide #excel-demo .excel-images figure>a[data-inspect-image] {
+  border:1px solid var(--hairline); background:#f6faf9; border-radius:12px;
+}
+body.tide #excel-demo .excel-images figure>a[data-inspect-image]:hover {
+  outline:2px solid var(--sea); outline-offset:2px;
+}
+body.tide #excel-demo .inspect-action { background:#f3faf7; color:#095b51; border-top-color:#dcebe6 }
+body.tide #excel-demo .sample-expand { color:#095b51; border-color:#b5d5cd }
+body.tide #excel-demo .excel-steps b { color:#006b59; border-color:#a5d1c6; flex:none }
+@media(min-width:761px) {
+  body.tide #excel-demo .excel-steps { gap:10px 18px; flex-wrap:wrap }
+  body.tide #excel-demo .excel-steps li { font-size:13px; color:#28544e; font-weight:600 }
+  body.tide #excel-demo .excel-steps b { font-size:12px; height:24px; width:24px }
+  body.tide #excel-demo .excel-images {
+    grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);
+    gap:clamp(7px,.85vw,14px);
+  }
+  body.tide:lang(en) #excel-demo .excel-images figcaption { min-height:2.8em; line-height:1.4 }
+}
+
+/* English language / community sections. Dynamic feedback content stays selectable. */
+body.tide #language-details { background:#fff }
+body.tide #language-details h2 { font-size:clamp(26px,2.3vw,35px); margin-bottom:31px }
+body.tide #language-details .language-detail-grid>div {
+  border-top:2px solid #b9ddd1; padding-top:18px;
+}
+body.tide #language-details h3 { color:var(--deep); font-size:19px; line-height:1.35 }
+body.tide #language-details p { color:var(--muted); font-size:15px; line-height:1.78 }
+body.tide :is(#language-details,#updates,#report) a:not(.btn) {
+  color:#006655; text-decoration:underline; text-underline-offset:.23em; text-decoration-thickness:1px;
+}
+body.tide #public-ideas { background:#fbfdfb; border-top:1px solid #e8f1ed }
+body.tide :is(#report,#public-ideas) .language-notice {
+  background:var(--sand); color:#645238; border:1px solid #f1dfbe; border-radius:12px;
+  font-size:14px; line-height:1.7; padding:14px 17px;
+}
+body.tide #public-ideas .ideas-sort button { color:var(--muted); font-size:14px; min-height:44px }
+body.tide #public-ideas .ideas-sort button[aria-pressed=true] {
+  background:#e2f5ee; color:#00624f; border-color:#b1ded0;
+}
+body.tide #public-ideas .idea-select:hover,
+body.tide #public-ideas .idea-topic { background:var(--foam); border-color:var(--hairline); color:var(--sea) }
+body.tide #public-ideas .public-message,
+body.tide #public-ideas .idea-summary-meta,
+body.tide #public-ideas .ideas-curation-note,
+body.tide #public-ideas .social-update small { color:var(--muted); font-size:13px }
+body.tide #public-ideas .idea-body { color:#36585f; font-size:15px }
+body.tide #public-ideas .idea-actions>button:not(:disabled) { color:#006654; border-color:#adcec5 }
+
+/* Correspondence. Help text remains visible alongside inputs. */
+body.tide #report { background:linear-gradient(125deg,#fff9ef,#fcfaf4 65%,#fff9ef) }
+body.tide #report .feedback-grid { gap:clamp(35px,6vw,94px) }
+body.tide #report .feedback-intro .section-desc { margin-top:21px; max-width:28em }
+body.tide #report .feedback-intro .section-desc+.section-desc { margin-top:10px }
+body.tide #report .feedback-form {
+  padding:clamp(21px,2.65vw,40px); border:1px solid #e8e5d9;
+  border-radius:22px; box-shadow:0 14px 44px -32px rgb(80 54 23 / .25); background:white;
+}
+body.tide #report .feedback-form>.language-notice { margin-top:0 }
+body.tide #report .feedback-form :is(.field-label,.attachment-details>summary) {
+  color:var(--deep); font-size:14px; line-height:1.7; font-weight:650;
+}
+body.tide #report .feedback-form .optional { color:var(--muted); font-size:12px }
+body.tide #report .feedback-form .required {
+  font-size:12px; font-weight:650; color:#00644f; background:#ddf5eb; border-radius:5px;
+}
+body.tide #report .feedback-form :is(input[type=email],select,textarea) {
+  border-radius:10px; border:1px solid #abc4be; color:var(--deep); font-size:16px;
+  line-height:1.65; padding:12px; background:#fbfdfc;
+}
+body.tide #report .feedback-form :is(input[type=email],textarea)::placeholder { color:#627776 }
+body.tide #report .feedback-form :is(input[type=email],select,textarea):focus {
+  border-color:var(--sea); background:#fff; box-shadow:0 0 0 4px #0078661f;
+}
+body.tide #report .feedback-form :is(.textarea-bottom,.survey-note,.form-footer p) {
+  color:var(--muted); font-size:13px; line-height:1.75;
+}
+body.tide #report .feedback-form #character-count { white-space:nowrap; font-variant-numeric:tabular-nums }
+body.tide #report .attachment-details { border-color:var(--hairline); border-radius:10px }
+body.tide #report .attachment-details>summary { padding:14px 15px; color:var(--deep) }
+body.tide #report .attachment-details>summary:hover { background:var(--foam); border-radius:9px }
+body.tide #report .dropzone { border-radius:10px; color:#0d6959; background:#f7fcfa; border-color:#93bcb0 }
+body.tide #report .form-footer { flex-wrap:wrap; gap:14px }
+body.tide #report .form-footer>p { flex:1 1 215px }
+body.tide #report .form-footer .send,
+body.tide #public-ideas .ideas-new-link {
+  color:white; border:1px solid var(--sea); background:var(--sea); border-radius:12px;
+  padding-inline:22px; font-size:15px; min-height:50px; font-weight:650;
+}
+body.tide #report .send:not(:disabled):hover,
+body.tide #public-ideas .ideas-new-link:hover { background:#005e50 }
+
+/* Release list is a table of versions, with disclosure controls in one consistent position. */
+body.tide #updates { background:white; padding-bottom:clamp(40px,4.4vw,68px) }
+body.tide #updates .release-list { gap:0; border-top:1px solid var(--hairline) }
+body.tide #updates .release-entry {
+  background:white; border:0; border-bottom:1px solid var(--hairline); border-radius:0;
+}
+body.tide #updates .release-entry>summary {
+  padding:21px clamp(12px,1.4vw,22px); border:0; color:var(--deep);
+  grid-template-columns:138px 152px minmax(0,1fr) 88px;
+}
+body.tide #updates .release-entry>summary:focus-visible,
+body.tide #updates .release-archive>summary:focus-visible { outline-offset:-4px; border-radius:8px }
+body.tide #updates .release-entry[open]>summary,
+body.tide #updates .release-entry>summary:hover { background:var(--foam) }
+body.tide #updates .release-version {
+  font-size:18px; letter-spacing:-.024em; font-variant-numeric:tabular-nums;
+}
+body.tide #updates .release-title { font-size:14px; line-height:1.7; font-weight:550 }
+body.tide #updates .release-badge {
+  background:var(--sea); color:white; padding:3px 9px; font-size:11px; line-height:1.65; border-radius:8px;
+}
+body.tide #updates .release-entry time { font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted) }
+body.tide #updates .release-toggle { color:var(--sea); font-size:13px; gap:9px; font-weight:600 }
+body.tide #updates .release-toggle>span {
+  width:28px; height:28px; display:inline-grid; place-items:center;
+  border-radius:50%; background:#eaf6f1; font-size:18px;
+}
+body.tide #updates .release-entry[open] .release-toggle>span { color:white; background:var(--sea) }
+body.tide #updates .release-notes {
+  background:#fbfdfc; color:#34565b; padding:14px clamp(15px,2.25vw,34px) 26px;
+  font-size:15px; line-height:1.9;
+}
+body.tide #updates .release-notes :is(p,ul) { max-width:76ch }
+body.tide #updates .release-notes h3 { font-size:18px; margin:26px 0 9px }
+body.tide #updates .release-archive { margin-top:8px }
+body.tide #updates .release-archive>summary { font-size:14px; min-height:52px }
+
+/* Final call to action. Dark ink against the pale main page. */
+body.tide #download { padding:0 0 clamp(52px,6.8vw,100px); background:white }
+body.tide #download .download-panel {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,31%);
+  align-items:center; gap:clamp(24px,5vw,76px); padding:clamp(32px,4.45vw,68px);
+  border:0; border-radius:28px; color:white; text-align:start;
+  background:radial-gradient(ellipse at 98% 110%,#126b62,transparent 63%),#0c393f;
+  box-shadow:0 20px 40px -28px #0c393f66;
+}
+body.tide #download .download-panel h2 {
+  color:#fff; font-size:clamp(25px,2.45vw,36px); line-height:1.36; letter-spacing:-.025em; text-wrap:balance;
+}
+body.tide #download .download-panel p { color:#d6ece8; font-size:14px; line-height:1.88; text-wrap:pretty }
+body.tide #download .download-panel .eyebrow { justify-content:flex-start; color:#97efd9; font-size:11.5px }
+body.tide #download .download-panel p a { color:white; text-decoration:underline; text-underline-offset:4px }
+body.tide #download .download-actions {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:0; min-width:0;
+}
+body.tide #download .download-actions .btn {
+  display:inline-flex; justify-content:center; align-items:center; width:100%;
+  max-width:none; height:auto; min-height:56px; font-size:15px; font-weight:650; padding:13px 16px;
+  margin:0; border-radius:13px; line-height:1.5; text-align:center; white-space:normal;
+}
+body.tide #download .btn.store-primary { background:#fff; border:1px solid white; color:var(--deep) }
+body.tide #download .btn.secondary { background:#ffffff08; border:1px solid #99ccc1; color:white }
+body.tide #download .btn.store-primary:hover { background:#d9faef }
+body.tide #download .btn.secondary:hover { background:#ffffff1f; border-color:white }
+body.tide #download .download-actions small { font-size:12.5px; color:#d6ece8; line-height:1.75; margin-top:1px }
+body.tide #download :focus-visible { outline-color:#abead7 }
+
+@media(min-width:1041px) {
+  body.tide:lang(en) #features .feature-card h3 { min-height:2.72em }
+  /* Align headings and lists to the tallest copy, without forcing a blank line. */
+  @supports(grid-template-rows:subgrid) {
+    body.tide #features .feature-grid { row-gap:0 }
+    body.tide #features .feature-card {
+      display:grid; grid-row:span 5; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr);
+      align-items:start;
+    }
+    body.tide:lang(en) #features .feature-card h3,
+    body.tide #features .feature-card>p { min-height:0 }
+    body.tide #features .feature-card .card-link { justify-self:start }
+  }
+}
+@media(max-width:1040px) {
+  body.tide #features .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+  body.tide #features .feature-card { --inset:24px }
+  body.tide #features .feature-top { height:136px }
+  body.tide #features .feature-card>p { min-height:0 }
+}
+@media(min-width:901px) {
+  body.tide #report .feedback-grid { grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr) }
+  body.tide #report .feedback-intro::after {
+    content:""; display:block; margin:clamp(24px,3.2vw,54px) 0 0;
+    width:min(80%,370px); aspect-ratio:384/146;
+    background:url("marin-feature-letter.svg") left center/contain no-repeat;
+  }
+}
+@media(max-width:900px) {
+  body.tide :is(#features,#excel-demo,#updates) .section-head { display:block }
+  body.tide :is(#features,#excel-demo,#updates) .section-head .section-desc { margin-top:16px; max-width:none }
+  body.tide #report .feedback-grid { grid-template-columns:minmax(0,1fr); gap:26px }
+  body.tide #report .feedback-intro .section-desc { max-width:none }
+  body.tide #download .download-panel { grid-template-columns:minmax(0,1fr); gap:26px }
+  body.tide #download .download-actions { width:min(100%,440px); margin-inline:auto }
+}
+@media(max-width:760px) {
+  body.tide #features .more-capabilities { justify-content:flex-start; font-size:13px; gap:8px 18px }
+  body.tide #features .more-capabilities span+span::before { margin-right:2px }
+  body.tide #excel-demo.excel-workflow-ready .excel-steps { border-color:#bddcd2; background:#e0f3ed }
+  body.tide #excel-demo .excel-workflow-tab { color:#315c56; font-size:13px }
+  body.tide #excel-demo .excel-workflow-tab[aria-selected=true] { border-color:#adcfc4; color:#005f51 }
+  body.tide #excel-demo .excel-workflow-tab[aria-selected=true] b { color:white; background:var(--sea) }
+  body.tide #excel-demo .excel-workflow-hint { font-size:13px; color:#3c615c }
+  body.tide #updates .release-entry>summary {
+    grid-template-columns:minmax(0,1fr) auto; gap:9px 12px; padding:18px 6px;
+  }
+  body.tide #updates .release-title { grid-column:1; grid-row:2; min-width:0 }
+  body.tide #updates .release-entry time { grid-column:2; grid-row:1; justify-self:end }
+  body.tide #updates .release-toggle { grid-column:2; grid-row:2 }
+  body.tide #updates .release-version { font-size:17px }
+  body.tide #updates .release-notes { padding-inline:10px; font-size:14px }
+  body.tide #report .form-footer>p { flex:auto }
+}
+@media(max-width:600px) {
+  body.tide #features .feature-grid { grid-template-columns:minmax(0,1fr); gap:16px }
+  body.tide #features .feature-card { --inset:20px }
+  body.tide #features .feature-top { height:120px; margin-bottom:16px }
+  body.tide #features .feature-card h3 { font-size:21px }
+  body.tide #features .feature-card ul { padding-top:12px; margin-top:12px }
+  body.tide :is(#features,#excel-demo,#language-details,#public-ideas,#report,#updates) h2 {
+    font-size:clamp(25px,7.25vw,32px); overflow-wrap:anywhere;
+  }
+  body.tide #excel-demo .excel-evidence,body.tide #report .feedback-form { border-radius:17px }
+  body.tide #report .feedback-form { padding:20px 16px }
+  body.tide #report .form-row { grid-template-columns:minmax(0,1fr) }
+  body.tide #report .form-footer .send { width:100% }
+  body.tide #download .download-panel { padding:27px 21px; border-radius:20px }
+  body.tide #download .download-actions .btn { min-height:53px; font-size:14px }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  body.tide #features .feature-top::after { transition:transform .35s cubic-bezier(.23,1,.32,1) }
+  body.tide #features .feature-card:is(:hover,:focus-within) .feature-top::after { transform:translateY(-3px) rotate(-2deg) scale(1.035) }
+  body.tide #features .feature-card:nth-child(even):hover .feature-top::after { transform:translateY(-3px) rotate(2deg) scale(1.035) }
+  body.tide #features .card-link .icon,body.tide #report .send .icon { transition:transform .23s ease }
+  body.tide #features .card-link:hover .icon { transform:translateX(4px) }
+  body.tide #report .send:hover .icon { transform:translate(2px,-2px) }
+}
+@media(forced-colors:active) {
+  body.tide #features .feature-top::after { display:none }
+  body.tide #features .feature-icon { display:grid; margin:auto }
+  body.tide #excel-demo .excel-workflow-tab[aria-selected=true],
+  body.tide #public-ideas .ideas-sort button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-5px }
+  body.tide :is(#report,#download) .btn { border:1px solid ButtonText }
+}

@@ -1,0 +1,338 @@
+/* PDF MARIN • the website masthead and shoreline */
+body.tide {
+  --sea:#007866; --deep:#0c333b; --muted:#47646c; --hairline:#d1e5e0; --sand:#fff8ec; --foam:#effaf6;
+  --tide-ease:cubic-bezier(.22,.78,.21,1); --tide-limit:1240px;
+  --tide-page:min(var(--tide-limit),calc(100% - clamp(44px,10vw,144px)));
+  --sun:#fff1bc; --crest:#a6ecdd; --line:#ddf7ef; --surf:#c4f3eb;
+  --sky:radial-gradient(ellipse 65% 92% at 80% 34%,#bbf1e6 0%,transparent 90%),linear-gradient(103deg,#fbfdf8 9%,#f2fcf8 48%,#d6f6f2);
+  background:white;color:var(--deep);
+}
+body.tide-en {
+  --sky:radial-gradient(ellipse 64% 95% at 80% 34%,#bae9f4 0%,transparent 94%),linear-gradient(103deg,#fafffd 9%,#eefbfc 47%,#d5f4f8);
+  --sea:#086f79;--deep:#0c3141;--crest:#97dfdf;--surf:#c1eff4;--line:#daf3f6;--sun:#ffefbf;
+}
+body.tide-mac {
+  --sea:#14697b;--deep:#102e40;--muted:#486071;--hairline:#d8e4e9;
+  --sky:radial-gradient(ellipse 61% 105% at 76% 7%,#ffeacf,transparent 76%),linear-gradient(123deg,#fdfcfa 12%,#eef9f9 46%,#d0e3f9);
+  --sun:#ffe4ac;--crest:#b8d9e9;--line:#e4f4fb;--surf:#dae0f6;
+}
+body.tide :is(.site-header,.site-footer,.refined-hero,.hero) > .wrap {width:var(--tide-page);max-width:none}
+body.tide .site-header {
+  background:#ffffffed;backdrop-filter:saturate(145%) blur(18px);border-bottom:1px solid #102f3810;
+  box-shadow:none;isolation:isolate
+}
+body.tide .site-header::after {content:"";position:absolute;inset:auto 0 -1px;height:2px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#32a5ac,#61cdb4);pointer-events:none}
+body.tide .site-header .header-inner {min-height:76px;height:auto;gap:clamp(14px,2.4vw,36px);align-items:center;padding-block:0}
+body.tide .site-header .brand,body.tide .footer-main .brand {display:inline-flex;align-items:center;gap:12px;flex-shrink:0;vertical-align:middle;text-decoration:none}
+body.tide .brand .tide-logo {height:auto;width:clamp(138px,13vw,177px);border-radius:0;box-shadow:none;filter:none;display:block}
+body.tide .site-header .nav {margin-left:auto}
+body.tide .nav a:not(.btn,.nav-cta) {color:#284853;font-weight:600;font-size:14px}
+body.tide .site-header .nav :is(.btn.small,.nav-cta) {display:inline-flex;justify-content:center;align-items:center;min-height:44px;line-height:1.5;border-radius:13px;background:#123a42;color:#fff;border:1px solid #113b43;padding:9px 18px;font-size:14px;gap:.58em;box-shadow:0 4px 9px #07372c0f}
+body.tide .nav :is(.btn.small,.nav-cta) .icon {color:inherit;width:17px;height:17px}
+body.tide .header-actions .language-switch {background:#f1f7f6;border:1px solid #d6e7e5;border-radius:13px;padding:3px}
+body.tide .language-switch > :is(span,a) {min-height:36px;height:auto;border-radius:10px;color:#375761;font-size:13px;font-weight:550}
+body.tide .language-switch [aria-current] {background:#fff;color:var(--sea);box-shadow:0 1px 5px #103f3b19;font-weight:700}
+body.tide .header-inner .menu-toggle {border:1px solid var(--hairline);border-radius:13px;color:var(--deep);background:white}
+body.tide .site-header a:focus-visible,body.tide .tide-scenery :is(button,a):focus-visible,body.tide .site-footer a:focus-visible {outline:3px solid #07798d;outline-offset:4px}
+body.tide .nav a:is(:hover,:focus-visible):not(.btn,.nav-cta) {color:var(--sea)}
+@media(min-width:961px) {
+  html body.tide .site-header .nav {gap:clamp(18px,2.5vw,38px);flex-wrap:nowrap}
+  body.tide .header-actions{margin:0}
+  body.tide .nav a:not(.btn,.nav-cta){position:relative;white-space:nowrap}
+  body.tide .nav a:not(.btn,.nav-cta)::after{content:"";position:absolute;inset:auto 0 3px;height:2px;border-radius:2px;background:var(--sea);transform:scaleX(0);transform-origin:left}
+  body.tide .nav a:not(.btn,.nav-cta):is(:hover,:focus-visible)::after {transform:scaleX(1)}
+}
+@media(min-width:961px) and (max-width:1110px) {
+  html body.tide .site-header .nav{gap:16px}
+  body.tide .site-header .nav a{font-size:13px}
+  body.tide .site-header .nav .btn.small{padding-inline:12px}
+  body.tide .site-header .header-inner{gap:15px}
+  body.tide .language-switch > :is(span,a){padding-inline:8px}
+}
+/* The first screen is an open scene. The controls and product image keep normal reading order. */
+html body.tide main > :is(.refined-hero,.hero) {position:relative;isolation:isolate;overflow:clip;border:none;background:white;padding:0 0 24px}
+body.tide main > :is(.refined-hero,.hero)::before,body.tide main > :is(.refined-hero,.hero)::after {content:none}
+.tide-scenery {position:relative;isolation:isolate}
+.tide-coast {position:absolute;z-index:-2;inset:0 calc((100% - 100vw)/2 - 1px);overflow:hidden;pointer-events:none;background:var(--sky)}
+.tide-sun {position:absolute;top:8%;width:clamp(210px,28vw,510px);aspect-ratio:1;left:78%;border-radius:50%;background:linear-gradient(160deg,var(--sun),#fffbdd8a 64%,transparent);box-shadow:0 0 0 18px #ffffff21,0 0 0 48px #ffffff16}
+.tide-waves {position:absolute;bottom:-1px;left:0;width:100%;height:clamp(150px,15vw,250px);overflow:visible}
+.tide-far {fill:var(--line)}.tide-mid {fill:var(--crest);opacity:.78}.tide-front {fill:var(--surf)}.tide-foam {opacity:.9}
+.tide-flight {position:absolute;top:3.5%;width:16%;left:34.5%;height:auto;z-index:-1;color:#129d92aa;pointer-events:none;overflow:visible}
+.paper-plane {transform-box:fill-box;transform-origin:center}
+html body.tide .tide-scenery > :is(.hero-split,.hero-layout) {
+ display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(32px,4.3vw,68px);align-items:center;
+ max-width:none;margin:0;padding:clamp(76px,6.2vw,102px) 0 clamp(104px,8vw,134px)
+}
+body.tide .tide-scenery .hero-copy {position:relative;text-align:left;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+body.tide .tide-scenery .hero-kicker {display:flex;align-items:center;gap:10px 15px;flex-wrap:wrap;margin:0 0 23px;padding:0}
+body.tide .hero-copy :is(.product-label,.hero-platform) {color:var(--sea);font-size:13.5px;font-weight:650;letter-spacing:.045em;line-height:1.65;padding:0;margin:0}
+body.tide .hero-copy .product-label::before {content:none}
+body.tide .hero-copy .hero-platform {margin-bottom:23px}
+body.tide .hero-copy .release-pill {
+ min-height:34px;padding:6px 11px;gap:8px;line-height:1.4;font-size:12.5px;font-weight:550;
+ margin:0;color:#27555b;text-decoration:none;background:#ffffffb8;border:1px solid #2b897f42;box-shadow:none;border-radius:99px
+}
+body.tide .hero-copy .status-dot {width:7px;height:7px;background:#0b987b;box-shadow:0 0 0 4px #12a87f19;flex:none}
+html body.tide .tide-scenery .hero-copy h1 {
+ color:var(--deep);margin:0;font-weight:750;line-height:1.21;letter-spacing:-.055em;
+ font-size:clamp(49px,4.94vw,74px);font-feature-settings:"palt";text-wrap:balance
+}
+html body.tide-en .tide-scenery .hero-copy h1 {
+ font-size:clamp(57px,5.32vw,80px);line-height:1.04;letter-spacing:-.058em
+}
+html body.tide-mac .tide-scenery .hero-copy h1 {font-size:clamp(46px,4.5vw,66px)}
+html body.tide .tide-scenery .hero-copy h1 span {display:inline-block;position:relative;isolation:isolate;color:var(--sea);white-space:nowrap}
+body.tide .tide-scenery h1 span::after {content:"";position:absolute;left:0;bottom:-.13em;width:96%;height:.235em;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 426 22' preserveAspectRatio='none'%3E%3Cpath fill='%234bdaba' d='M0 16Q88 -3 204 5T425 1Q344 23 215 15T1 19Z'/%3E%3C/svg%3E") no-repeat center/100% 100%;opacity:.72;transform-origin:left}
+body.tide .tide-scenery .hero-copy .hero-lead {margin:30px 0 0;max-width:32em;color:#33535c;line-height:1.95;letter-spacing:.005em;font-weight:450;font-size:clamp(15px,1.23vw,17.5px);text-wrap:pretty}
+html body.tide-en .hero-copy .hero-lead {font-size:clamp(17px,1.34vw,20px);max-width:26em;line-height:1.62;letter-spacing:-.014em}
+body.tide .hero-copy .example-shortcut {font-size:14px;color:var(--sea);margin:6px 0 0;gap:8px;min-height:37px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-color:#498c813d;text-underline-offset:5px}
+body.tide .tide-scenery .hero-copy .hero-assurance {margin:18px 0 14px;display:flex;flex-wrap:wrap;gap:8px 18px;line-height:1.5;color:#184942;font-size:14px;font-weight:550}
+body.tide .hero-assurance li{display:inline-flex;align-items:center;gap:5px}
+body.tide .hero-copy .hero-assurance .icon {width:18px;height:18px;padding:2.5px;border-radius:50%;stroke-width:2.9;color:#087563;background:#c8f0e1}
+html body.tide .hero-copy .hero-actions {display:flex;flex-wrap:wrap;flex-direction:row;gap:10px;margin:0;width:100%;align-items:center;justify-content:flex-start}
+html body.tide .hero-copy .hero-actions .btn {
+ display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;min-height:55px;
+ padding:14px clamp(14px,1.55vw,24px);color:#fff;font-size:clamp(14px,1.1vw,16px);letter-spacing:-.012em;line-height:1.4;font-weight:650;
+ border:1px solid transparent;border-radius:15px;background:var(--sea);box-shadow:inset 0 1px #ffffff35,0 8px 18px -7px #045b4b5e;text-decoration:none;gap:10px
+}
+html body.tide .hero-copy .hero-actions .direct-download {color:var(--deep);background:#ffffffdf;border-color:#aeccc6;box-shadow:0 4px 10px -5px #214d511a}
+body.tide-mac .tide-scenery .hero-copy .hero-actions {margin-top:30px;gap:16px 25px}
+body.tide-mac .hero-copy .hero-actions .text-link {color:var(--sea);font-size:14px}
+html body.tide .hero-copy .hero-actions .icon {width:19px;height:19px;color:inherit}
+html body.tide .hero-copy .hero-meta,html body.tide .hero-copy .hero-version {font-size:12.5px;line-height:1.65;color:#49616a;margin:0}
+html body.tide .hero-copy .hero-meta {margin:16px 0 5px;display:flex;align-items:center;flex-wrap:wrap;row-gap:4px;font-weight:550}
+html body.tide .hero-copy .app-language-link {color:#305862;font-size:13px;margin:12px 0 0}
+body.tide .pcnote:not([hidden]) {position:relative;margin:10px 0 24px;box-shadow:none;background:#f4faf8;color:#24494a;border-color:var(--hairline)}
+/* Screen, caption and companion are separate surfaces. No floating element covers a download. */
+html body.tide.refined .tide-scenery .product-showcase {
+ position:relative;min-width:0;display:block;width:100%;margin:0;padding:0;max-width:none;
+ color:var(--deep);background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;isolation:isolate
+}
+body.tide .tide-scenery .product-showcase::before,body.tide .tide-scenery .product-showcase::after {content:none}
+html body.tide .tide-scenery .product-showcase .showcase-topline {
+ display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.015em;color:var(--muted);
+ margin:0 0 12px 3px;padding:0;text-transform:none;line-height:1.5
+}
+body.tide .tide-scenery .showcase-topline :is(.icon,span) {color:inherit}
+html body.tide .tide-scenery .product-showcase .product-frame {
+ position:relative;margin:0;padding:6px;border-radius:19px;border:1px solid white;
+ background:rgba(255,255,255,.75);box-shadow:0 30px 58px -21px #13465047,0 7px 14px -4px #16485220,0 0 0 1px #17465216;overflow:visible
+}
+body.tide .tide-scenery .product-frame :is(a,picture,.product-shot) {position:relative;display:block;width:100%;height:auto;max-height:none;margin:0;object-fit:contain;border-radius:13px;overflow:hidden}
+body.tide .tide-scenery .product-frame a {cursor:zoom-in}
+body.tide .tide-scenery .product-frame .tide-zoom {position:absolute;top:12px;right:12px;border-radius:12px;background:#fffffff2;box-shadow:0 3px 14px #12384129;display:grid;place-items:center;width:37px;height:37px;color:var(--deep)}
+body.tide .tide-zoom svg{width:20px;height:20px}
+html body.tide-en .tide-scenery .product-frame .sample-expand {inset:12px 12px auto auto;min-height:36px;border-radius:12px}
+html body.tide .tide-scenery .product-showcase .showcase-bottom {display:flex;gap:16px;align-items:center;justify-content:flex-start;margin:22px 0 0;padding:0 23% 0 0;color:var(--deep);border:0;flex-wrap:wrap;line-height:1.55}
+html body.tide .tide-scenery .product-showcase .showcase-note {display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;color:var(--muted);font-size:12px;line-height:1.55;text-align:left;max-width:none;width:auto}
+html body.tide .tide-scenery .product-showcase .showcase-note strong {color:var(--deep);font-size:13px}
+html body.tide .tide-scenery .product-showcase .showcase-note .icon {color:var(--sea);width:24px;height:24px}
+html body.tide .tide-scenery .product-showcase .demo-trigger {display:inline-flex;align-items:center;border-radius:99px;min-height:46px;background:#fff;box-shadow:0 3px 9px #14283b10;border:1px solid #b9dcd4;color:var(--deep);font-size:14px;font-weight:650;padding-inline:11px 16px;gap:7px}
+body.tide .tide-scenery .demo-trigger .icon{width:26px;height:26px;border-radius:50%;background:var(--sea);color:white;padding:5px}
+html body.tide-en .tide-scenery .product-showcase .showcase-bottom {margin-top:18px;gap:4px 14px;font-size:13px}
+html body.tide-en .tide-scenery .product-showcase .showcase-bottom > span {color:var(--muted)}
+html body.tide-en .tide-scenery .showcase-bottom .example-jump {color:var(--sea);font-size:14px}
+html body.tide-en .tide-scenery .product-showcase .showcase-note {margin-top:10px;padding-right:25%}
+html body.tide-en .tide-scenery .product-showcase .showcase-note br {display:none}
+html body.tide-en .tide-scenery .product-showcase .showcase-note strong {display:block}
+.tide-friend {position:absolute;right:-5.8%;bottom:-5%;width:30%;z-index:1;pointer-events:none}
+.tide-friend::before {content:"";position:absolute;left:2%;right:1%;bottom:1.7%;background:#25564c33;aspect-ratio:14;border-radius:50%;transform:scaleY(.75)}
+.tide-pup {display:block;position:relative;aspect-ratio:770/612;width:100%;padding:0;background:transparent;color:var(--deep);border:0;outline-offset:5px;cursor:pointer;isolation:isolate;box-shadow:none;pointer-events:auto;touch-action:manipulation}
+.tide-pup[hidden] {visibility:hidden}
+.tide-pup .tide-art {display:block;position:absolute;inset:0;transform-origin:50% 92%}
+.tide-art .tide-companion {position:absolute;top:16.830065%;left:2.5974%;width:94.8052%;height:auto;max-width:none}
+.tide-art .tide-outfit {position:absolute;inset:0;background-size:100% 1200%;background-repeat:no-repeat}
+.tide-friend .pup-tag {position:absolute;bottom:0;left:50%;transform:translate(-50%,90%);white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;line-height:1.35;color:white;background:#143941;border-radius:9px;opacity:0;pointer-events:none}
+.tide-pup:is(:focus-visible,:hover) .pup-tag {opacity:1;transform:translate(-50%,105%)}
+.tide-friend .pup-live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Supporting actions are secondary to the product */
+html body.tide.refined .refined-hero .support-block.hero-support-card {
+ display:flex;align-items:center;gap:18px;max-width:none;padding:20px 27px;margin:14px 0 0;
+ background:linear-gradient(102deg,#fff9ee,#fffdf7);box-shadow:none;border:1px solid #eee3cc;border-radius:21px
+}
+html body.tide .refined-hero .support-block.hero-support-card::before,html body.tide .refined-hero .support-block.hero-support-card::after {content:none}
+html body.tide .refined-hero .hero-support-card .support-mark {display:grid;place-items:center;flex:none;width:48px;height:48px;background:#ffe9c9;color:#9c521c;border-radius:50%;box-shadow:none;border:0}
+html body.tide .refined-hero .hero-support-card .support-eyebrow {color:#945221;letter-spacing:.14em;margin:0 0 4px}
+html body.tide .refined-hero .hero-support-card h3 {font-size:clamp(17px,1.4vw,21px);margin:0;color:#3a3931;line-height:1.5;font-weight:650}
+html body.tide .refined-hero .hero-support-card .support-button {display:flex;flex:none;align-items:center;gap:20px;justify-content:space-between;margin:0 0 0 auto;width:auto;min-width:197px;padding:11px 20px;min-height:52px;border-radius:14px;color:#653813;background:#fff;border:1px solid #dfcba9;box-shadow:0 4px 9px -7px #744f22a1}
+html body.tide .refined-hero .hero-support-card .support-button-mark{display:none}
+html body.tide .refined-hero .hero-support-card .support-button-copy strong {font-size:15px;color:inherit}
+html body.tide .refined-hero .hero-support-card .support-button-copy small {color:#7d5839;font-size:12px}
+html body.tide .refined-hero .hero-support-card .support-button .arrow {color:#884510}
+html body.tide .site-footer {padding:50px 0 30px;background:linear-gradient(168deg,#f4faf8,#e2f6ee);color:var(--muted);border-top:1px solid var(--hairline)}
+body.tide .site-footer .footer-main {display:flex;align-items:flex-start;justify-content:space-between;gap:24px 44px;flex-wrap:wrap}
+body.tide .site-footer .footer-links {display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:#335655;line-height:1.8;max-width:78%;align-items:center;padding:0}
+body.tide .site-footer .footer-links a {color:#254e4e;text-decoration:none;font-weight:500;align-items:center}
+body.tide .site-footer .footer-links a:hover {text-underline-offset:5px;text-decoration:underline}
+body.tide .site-footer p.footer-links {margin:20px 0 0;gap:4px 16px;max-width:100%;font-size:13px}
+body.tide .site-footer p.footer-links br {display:none}
+body.tide .site-footer p.footer-links a {font-weight:650;color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+body.tide .site-footer .footer-bottom {margin:30px 0 0;padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;border-top:1px solid #c5e1da;color:#426966;font-size:12px}
+body.tide .site-footer .footer-bottom span:nth-child(3){font-size:11px;letter-spacing:.105em;margin-left:auto}
+.tide .tide-project {display:block;width:145px;height:auto;order:4}
+@media (min-width:961px) and (max-width:1210px){
+ body.tide .tide-scenery .hero-copy .hero-lead br {display:none}
+ html body.tide .tide-scenery > .hero-split {grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:28px}
+ html body.tide .hero-copy .hero-actions .btn {padding-inline:13px}
+ html body.tide .tide-scenery .product-showcase .showcase-bottom {gap:10px}
+ .tide-friend {width:30%;bottom:0;right:-5%}
+ html body.tide-en .tide-scenery .product-showcase .showcase-bottom {padding-right:28%}
+ .tide-flight {top:2%;left:35%;width:17%}
+}
+@media(max-width:960px){
+ body.tide {--tide-page:calc(100% - 60px)}
+ body.tide .site-header .header-inner {min-height:68px}
+ html body.tide .tide-scenery > :is(.hero-split,.hero-layout) {grid-template-columns:minmax(0,1fr);width:min(660px,100%);padding:52px 0 96px;margin-inline:auto;gap:42px}
+ body.tide .tide-scenery .hero-copy {width:100%;max-width:660px;margin:0 auto}
+ html body.tide .tide-scenery .hero-copy h1 {font-size:clamp(42px,7.55vw,61px)}
+ html body.tide-en .tide-scenery .hero-copy h1 {font-size:clamp(51px,9vw,78px)}
+ .tide-flight {width:27%;top:12%;right:1%;left:auto}
+ .tide-sun {left:76%;top:15%;width:32%}
+ .tide-friend {right:-2%;bottom:-9%;width:27%}
+ html body.tide .tide-scenery .product-showcase .showcase-bottom {padding-right:28%;gap:12px}
+ body.tide .tide-scenery .product-showcase .showcase-note {margin-right:0}
+ body.tide .site-footer .footer-links {max-width:none;justify-content:flex-start}
+ body.tide .site-footer .footer-main {flex-direction:column}
+ body.tide .site-footer .footer-bottom {gap:16px 26px}
+}
+@media (max-width:760px) {
+ body.tide {--tide-page:calc(100% - 40px)}
+ html body.tide .site-header .header-inner {min-height:65px;gap:10px}
+ body.tide .brand .tide-logo {width:clamp(126px,35vw,160px)}
+ body.tide .site-header .brand {gap:9px}
+ body.tide .language-switch > a {min-height:38px;font-size:13px}
+ html body.tide .tide-scenery > :is(.hero-split,.hero-layout) {padding:36px 0 77px;gap:32px}
+ body.tide .tide-scenery .hero-kicker {gap:7px 12px;margin-bottom:18px}
+ body.tide .tide-scenery .hero-copy :is(.product-label,.hero-platform) {font-size:12px;letter-spacing:.015em}
+ body.tide .hero-copy .release-pill {font-size:12px;min-height:36px;gap:6px;padding:6px 10px}
+ html body.tide .tide-scenery .hero-copy h1 {font-size:clamp(35px,10.7vw,56px);line-height:1.21}
+ html body.tide-mac .tide-scenery .hero-copy h1 {font-size:clamp(32px,10.2vw,54px)}
+ html body.tide-en .tide-scenery .hero-copy h1 {font-size:clamp(39px,11.4vw,64px);line-height:1.09}
+ .tide-flight {top:11%;right:0%;width:25%}
+ .tide-mac .tide-flight {top:8.5%}
+ .tide-sun {left:78%;top:11%;box-shadow:0 0 0 10px #ffffff29,0 0 0 28px #ffffff16}
+ body.tide .tide-scenery .hero-copy .hero-lead {margin-top:22px;font-size:15px;line-height:1.8}
+ html body.tide-en .hero-copy .hero-lead {font-size:17px}
+ body.tide .hero-copy .hero-lead br {display:none}
+ body.tide .hero-copy .example-shortcut {margin:2px 0 0;min-height:42px}
+ body.tide .tide-scenery .hero-copy .hero-assurance {margin:12px 0;gap:6px 13px;font-size:13px}
+ body.tide .tide-scenery .hero-assurance li {gap:4px}
+ html body.tide-en .hero-copy .hero-assurance {gap:6px 10px}
+ html body.tide .tide-scenery .hero-copy .hero-actions .btn {min-height:51px;width:auto;padding:12px 16px;font-size:14px}
+ html body.tide .hero-copy .hero-meta {margin:13px 0 2px}
+ html body.tide .hero-copy .hero-version {text-wrap:pretty}
+ html body.tide .tide-scenery .product-showcase .showcase-topline {margin:0 0 9px;font-size:12px}
+ html body.tide .tide-scenery .product-showcase .product-frame {padding:4px;border-radius:14px}
+ body.tide .tide-scenery .product-frame :is(a,picture,.product-shot){border-radius:10px}
+ body.tide .tide-scenery .product-frame .tide-zoom {width:31px;height:31px;top:7px;right:7px;border-radius:9px}
+ html body.tide .tide-scenery .product-showcase .showcase-bottom {gap:12px;align-items:flex-start;margin-top:15px;padding-right:30%}
+ html body.tide-en .tide-scenery .product-showcase .showcase-bottom {margin-top:12px;display:flex;flex-direction:column;gap:3px}
+ html body.tide-en .tide-scenery .product-showcase .showcase-note {padding:0;margin-top:11px}
+ html body.tide .tide-scenery .product-showcase .demo-trigger{font-size:13.5px;gap:6px;min-height:44px}
+ .tide-friend {right:-2.5%;bottom:-3%;width:34%}
+ .tide-waves {height:136px}
+ html body.tide.refined .refined-hero .support-block.hero-support-card {display:grid;grid-template-columns:auto 1fr;margin:2px 0;gap:14px;padding:18px;border-radius:18px}
+ html body.tide .refined-hero .hero-support-card .support-mark {width:41px;height:41px}
+ html body.tide .refined-hero .hero-support-card .support-button {grid-column:1/-1;min-height:44px;width:100%;padding:9px 16px}
+ html body.tide .refined-hero .hero-support-card .support-button-copy {display:flex;align-items:baseline;gap:9px}
+ html body.tide .refined-hero .hero-support-card .support-button-copy strong {font-size:14px}
+ html body.tide .refined-hero .hero-support-card h3 {font-size:16px}
+ html body.tide .site-footer {padding:37px 0 24px}
+ body.tide .site-footer .footer-links {font-size:14px;gap:7px 16px;text-align:start}
+ body.tide .site-footer .footer-links a {min-height:35px}
+ body.tide .site-footer .footer-bottom {display:grid;grid-template-columns:1fr;justify-items:start;text-align:left}
+ body.tide .site-footer .footer-bottom span:nth-child(3){margin:0}
+}
+@media(max-width:520px) {
+ body.tide {--tide-page:calc(100% - 36px)}
+ html body.tide.refined .tide-scenery .hero-copy .hero-actions .btn {width:100%}
+ html body.tide .tide-scenery .product-showcase .showcase-note {font-size:11.8px}
+ html body.tide .tide-scenery .product-showcase .showcase-note strong {font-size:12px}
+ html body.tide .tide-scenery .product-showcase .showcase-bottom{padding-right:0}
+ html body.tide .tide-scenery .product-showcase .showcase-note{width:100%}
+ html body.tide-en .tide-scenery .product-showcase .showcase-bottom{padding-right:32%}
+ .tide-friend {bottom:17%;width:34%;right:-2%}
+ .tide-en .tide-friend {bottom:16%}
+ body.tide-mac .hero-copy .hero-actions{gap:12px 18px}
+}
+@media(max-width:365px){
+ body.tide {--tide-page:calc(100% - 28px)}
+ body.tide .hero-copy .release-pill {font-size:11.5px;padding:6px 7px}
+ body.tide .hero-copy .release-pill .icon {display:none}
+ html body.tide .tide-scenery .product-showcase .demo-trigger span{display:none}
+ body.tide .hero-copy .hero-kicker{gap:6px}
+ .tide-flight {width:19%}
+}
+
+/* Keep the labels legible on the light gallery and the artwork anchored under zoom. */
+html[lang] body.tide.tide-en .tide-scenery .showcase-topline > span:only-child {color:#355764}
+html[lang] body.tide.tide-en .tide-scenery .showcase-topline > span:only-child i {background:#138875}
+body.tide-en .hero-copy h1 span::after {bottom:-.19em}
+body.tide .support-block.hero-support-card .support-card-copy .support-eyebrow {color:#905022!important}
+html body.tide-mac .story .tide-friend.mac-pup {width:66.45%;right:4.35%;bottom:6.9%}
+.tide-friend .tide-plain {display:block;height:auto;width:95%}
+body.tide .tide-friend .tide-pup:focus-visible {outline:3px solid #086969;outline-offset:3px;border-radius:13px}
+body.tide .tide-friend .tide-pup[hidden] {display:none}
+html body.tide .tide-scenery .tide-pup .pup-tag {color:white}
+body.tide .tide-scenery .hero-version {text-wrap:balance}
+body.tide :where(.tide-scenery,.story) .tide-pup {appearance:none}
+body.tide .tide-scenery .hero-copy .hero-lead {text-wrap:balance}
+body.tide .tide-scenery .product-showcase .showcase-bottom > * {flex-shrink:0;max-width:100%}
+body.tide .tide-scenery .hero-copy .hero-actions .btn > span {min-width:0}
+@media(max-width:520px) {
+ html body.tide .hero-copy .hero-lead {word-break:auto-phrase;text-wrap:pretty}
+ html body.tide .hero-copy .hero-version {max-width:100%;text-wrap:balance}
+ html body.tide .hero-copy .hero-platform {margin-bottom:20px}
+ html body.tide .site-footer .footer-bottom {justify-items:start}
+ html body.tide .tide-scenery .product-showcase .showcase-bottom > .showcase-note {flex-shrink:1}
+ html body.tide .tide-scenery .tide-friend {width:min(34%,140px)}
+}
+@keyframes tide-welcome {from {translate:0 13px;opacity:.5}to{translate:0 0;opacity:1}}
+@keyframes tide-underline {from {transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tide-paper {0%{translate:-18px 12px;rotate:-6deg}57%{translate:4px -3px;rotate:2deg}100%{translate:0 0;rotate:0deg}}
+@keyframes tide-line {from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+@keyframes tide-water {from{translate:-1.5% 3%}to{translate:0 0}}
+@keyframes tide-panel {from{translate:0 5px;opacity:.5}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+ body.tide .hero-copy {animation:tide-welcome .57s var(--tide-ease)}
+ body.tide .tide-scenery h1 span::after {animation:tide-underline .78s .2s var(--tide-ease) backwards}
+ html body.tide .tide-scenery :is(.product-showcase,.gallery) {animation:tide-welcome .66s .08s var(--tide-ease) backwards}
+ body.tide .tide-flight .paper-plane {animation:tide-paper 1.4s var(--tide-ease) backwards}
+ body.tide .tide-flight .flight-line {animation:tide-line 1.52s var(--tide-ease)}
+ body.tide .tide-front {animation:tide-water 2.4s var(--tide-ease)}
+ body.tide .tide-friend .tide-art {transition:transform .42s var(--tide-ease)}
+ body.tide .tide-pup .pup-tag {transition:opacity .2s, transform .32s var(--tide-ease)}
+ body.tide .site-header .nav.is-open,body.tide .gallery [role=tabpanel]:not([hidden]) {animation:tide-panel .32s var(--tide-ease)}
+ body.tide :is(.header-inner,.hero-copy,.product-showcase,.hero-support-card) :is(a,button,[aria-current]):not(.tide-pup) {
+  transition:box-shadow .28s,background-color .22s,color .22s,border-color .25s,transform .3s var(--tide-ease)
+ }
+ body.tide .nav a::after,body.tide :is(.tide-zoom,.product-shot,.release-pill .icon,.support-button .arrow,.demo-trigger .icon,.example-shortcut .icon) {
+  transition:transform .42s var(--tide-ease),background-color .22s,color .22s
+ }
+ body.tide :is(.site-header,.hero-copy,.product-showcase,.hero-support-card) :is(.btn,.demo-trigger,.support-button):active {transform:scale(.98)}
+ @supports (animation-timeline:scroll()) {
+  body.tide .site-header::after {animation:tide-underline linear both;animation-timeline:scroll(root)}
+ }
+}
+@media (hover:hover) and (pointer:fine) {
+ body.tide .site-header .nav :is(.btn.small,.nav-cta):hover,html body.tide .tide-scenery .hero-copy .hero-actions .btn:not(.direct-download):hover {background:#025e52;box-shadow:0 10px 23px -9px #003f36a1}
+ html body.tide .tide-scenery .hero-copy .hero-actions .direct-download:hover {background:white;border-color:#599e8e;color:var(--sea)}
+ html body.tide .refined-hero .hero-support-card .support-button:hover {background:#fff8ed;border-color:#b99767}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ body.tide .tide-pup:hover .tide-art {transform:translateY(-3px) rotate(1deg) scale(1.045)}
+ body.tide .tide-scenery .product-frame a:hover .product-shot {transform:scale(1.016)}
+ body.tide .tide-scenery .product-frame a:hover .tide-zoom {transform:scale(1.06);color:#fff;background:var(--deep)}
+ body.tide :is(.release-pill,.example-shortcut,.support-button):hover :is(.icon,.arrow) {transform:translateX(3px)}
+ body.tide .tide-scenery .demo-trigger:hover .icon {transform:scale(1.12)}
+ body.tide .site-header .nav :is(.btn,.nav-cta):hover,html body.tide .hero-copy .hero-actions .btn:hover {transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce) {
+ html:has(body.tide) {scroll-behavior:auto}
+ body.tide *,body.tide *::before,body.tide *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active) {
+ body.tide .tide-coast,body.tide .tide-flight {display:none}
+ body.tide :is(.tide-logo,.tide-project) {padding:4px;background:white;forced-color-adjust:none}
+ body.tide :is(.release-pill,.hero-actions .btn,.nav .btn,.support-button) {border:1px solid ButtonText}
+}
