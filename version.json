@@ -1,15 +1,15 @@
 {
-  "version": "0.4.7",
-  "date": "2026-12-03",
-  "size": "約251MB",
-  "url": "https://github.com/pdf-marin/pdf-marin.github.io/releases/download/v0.4.7/PDF-MARIN-Setup-0.4.7.exe",
+  "version": "0.4.8",
+  "date": "2026-12-13",
+  "size": "約253MB",
+  "url": "https://github.com/pdf-marin/pdf-marin.github.io/releases/download/v0.4.8/PDF-MARIN-Setup-0.4.8.exe",
   "storeUrl": "https://apps.microsoft.com/detail/9PM25X8RGJFT",
   "storeAvailable": true,
   "storeProductId": "9PM25X8RGJFT",
-  "notes": "PDF に入っている添付ファイルを左の欄の［添付］で見る・開く・保存・追加できるようにし、［レイヤー］で層の表示・非表示を切り替えられるようにしました。［PDF/A で保存］、他のソフトで付けた注釈を元の見た目のまま動かす・消す、既存の透かしの削除、ページの差し替えとしおりでの分割を加えました。更新は［メニュー］の「更新」のページで［今すぐ更新］か［終了時に更新］を選ぶ形にしました。設定の［表示とリボン］や傾き補正の画面を作り直し、墨消しの消し残しなど多くの不具合を直しました。0.4.3 以前をお使いの方は、更新のお知らせで［今すぐ更新］を選んでください。",
+  "notes": "左の欄の［レイヤー］で、レイヤーを作る・別の PDF や画像を重ねる・書き込みをレイヤーへ入れる・まとめる・1枚にする、ができるようにしました。何も開いていない画面の［新しく作る］で白紙の PDF、オートメーションに［墨消し］ほか9枚のカードと［フォルダを監視…］、写真・図形の右クリックでの削除、［Markdown をコピー］、申込書の枠に合わせて文字を置く［枠に合わせて置く］を加えました。墨消しの消し残し、埋め込まれていない和文の文字化けなど、多くの不具合を直しました。0.4.3 以前をお使いの方は、更新のお知らせで［今すぐ更新］を選んでください。",
   "sponsorUrl": "https://ko-fi.com/pdfmarin",
   "_url_memo": "Release を作ったら、ここに .exe の URL を入れるとボタンが有効になります",
-  "_store_memo": "Microsoft Store版もv0.4.7です（2026-12-03 に Partner Center で公開中を確認）。",
-  "sha256": "f8dc1231f6ca8e9165f0cc66d184d90a2bbde94862460bd02a4f413edfad51b4",
+  "_store_memo": "Microsoft Store版はv0.4.7です（v0.4.8はこのあと審査に出します・審査通過や公開完了は未確認です）。",
+  "sha256": "dde1a4a08a4986973786c6d745f4afe2d887da2f50accbab5e32e7978bbd8cad",
   "storeVersion": "0.4.7"
 }
